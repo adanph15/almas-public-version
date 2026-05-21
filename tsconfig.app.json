@@ -17,7 +17,7 @@
     "jsx": "react-jsx",
 
     /* DX improvements */
-    "baseUrl": ".",
+    "baseUrl": "./",
     "paths": {
       "@/*": ["src/*"]
     },

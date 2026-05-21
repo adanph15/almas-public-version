@@ -3,7 +3,7 @@ type BentoItem = {
     rowSpan: number;
     photo?: {
         photoUrl: string;
-        photoStyle: string;
+        photoStyle: "middle" | "left" | "right";
     }
     title: string;
     description: string;
@@ -20,7 +20,7 @@ type BentoGridProps = {
 function getCssByStyle(style: BentoItem["style"]) {
     switch (style) {
         case "left":
-        return "lg:rounded-l-4xl";
+        return "lg:rounded-l-4xl" ;
 
         case "middle":
         return "max-lg:rounded-4xl";
@@ -38,7 +38,7 @@ function getCssByStyle(style: BentoItem["style"]) {
 
 function getHeightByStyle(style: BentoItem["style"]) {
     if (style === "middleSmall") {
-        return "h-57";
+        return "h-50.5";
     } else {
         return "h-105"
     }
@@ -74,16 +74,7 @@ const BentoGrid = ({items, rows, columns, title}: BentoGridProps) => (
                         </div>
 
                         {item.photo && (
-                            <div className="relative min-h-120 w-full grow max-lg:mx-auto max-lg:max-w-md">
-                                <div className="absolute inset-x-10 top-10 bottom-0 overflow-hidden rounded-t-xl bg-stone-900 outline outline-white/20">
-                                    <img
-                                        alt=""
-                                        aria-label="hidden"
-                                        src={item.photo.photoUrl}
-                                        className="h-full object-fill object-top"
-                                    />
-                                </div>
-                            </div>
+                            <BentoImage photoStyle={item.photo.photoStyle} photoUrl={item.photo.photoUrl} />
                         )}
                         </div>
                     </div>
@@ -95,3 +86,58 @@ const BentoGrid = ({items, rows, columns, title}: BentoGridProps) => (
 )
 
 export default BentoGrid;
+
+
+type BentoImageProps = {
+  photoUrl: NonNullable<BentoItem["photo"]>["photoUrl"]
+  photoStyle: NonNullable<BentoItem["photo"]>["photoStyle"]
+};
+
+const BentoImage = ({ photoUrl, photoStyle }: BentoImageProps) => {
+  if (photoStyle === "left") {
+    return (
+      <div className="relative min-h-120 w-full grow">
+        <div className="absolute inset-px top-10 left-0 bottom-0 right-10 overflow-hidden rounded-tr-xl bg-gray-900/60 outline outline-white/10">
+          <img
+            alt=""
+            aria-label="hidden"
+            src={photoUrl}
+            className="w-full object-cover object-bottom"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  if (photoStyle === "middle") {
+    return (
+      <div className="relative min-h-120 w-full grow max-lg:mx-auto max-lg:max-w-md">
+        <div className="absolute inset-x-10 top-10 bottom-0 overflow-hidden rounded-t-xl bg-stone-900 outline outline-white/20">
+          <img
+            alt=""
+            aria-label="hidden"
+            src={photoUrl}
+            className="h-full object-fill object-top"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  if (photoStyle === "right") {
+    return (
+      <div className="relative min-h-120 w-full grow">
+        <div className="absolute inset-px top-10 right-0 bottom-0 left-10 overflow-hidden rounded-tl-xl bg-gray-900/60 outline outline-white/10">
+          <img
+            alt=""
+            aria-label="hidden"
+            src={photoUrl}
+            className="w-full object-cover object-bottom"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  return null;
+};

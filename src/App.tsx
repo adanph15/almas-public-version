@@ -1,4 +1,3 @@
-import { href } from 'react-router-dom';
 import './App.css'
 import BentoGrid from './components/BentoGrid';
 
@@ -12,7 +11,7 @@ function App() {
     colSpan: 2,
     photo: {
       photoUrl: "/14.jpg",
-      photoStyle: "hola"
+      photoStyle: "left"
     },
     href: "#",
     style: "left"
@@ -20,9 +19,22 @@ function App() {
   {
     title: "Durabilidad",
     description: "Resistente al uso intensivo",
-    rowSpan: 2,
-    style: "middle"
+    rowSpan: 1,
+    style: "middleSmall"
   },
+  {
+    title: "Durabilidad",
+    description: "Resistente al uso intensivo",
+    rowSpan: 2,
+    style: "right"
+  },
+  {
+    title: "Durabilidad",
+    description: "Resistente al uso intensivo",
+    rowSpan: 1,
+    style: "middleSmall"
+  },
+  
 ];
   const items = [
     { title: "Roble Llanos", price: "29,48 €/m²", img: "/2.jpg", description: "El destaca por sus tonos roble medios y naturales que aportanRoble Llanos\n" +
@@ -165,8 +177,8 @@ function App() {
                   <div className="pointer-events-none absolute inset-px rounded-lg shadow-sm outline outline-white/15" />
                 </div>
                 <div className="relative h-105 lg:row-span-2">
-                  <div className="absolute inset-px rounded-lg bg-stone-800 max-lg:rounded-b-4xl lg:rounded-r-4xl" />
-                  <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(var(--radius-lg)+1px)] max-lg:rounded-b-[calc(2rem+1px)] lg:rounded-r-[calc(2rem+1px)]">
+                  <div className="absolute inset-px rounded-lg bg-stone-800  lg:rounded-r-4xl" />
+                  <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(var(--radius-lg)+1px)] lg:rounded-r-[calc(2rem+1px)]">
                     <div className="px-8 pt-8 pb-3 sm:px-10 sm:pt-10 sm:pb-0">
                       <p className="mt-2 text-lg font-medium tracking-tight text-white max-lg:text-center">
                         Resistente al agua
@@ -283,7 +295,7 @@ function App() {
               </div>
             </div>
           </div>
-          <div className="mx-auto max-w-2xl px-6 lg:max-w-7xl lg:px-8">
+          <div className="mx-auto px-6 w-full lg:px-8">
             <p className=" mt-2 text-center text-4xl font-semibold tracking-tight text-balance text-[#E3BE97] sm:text-5xl">
               Productos
             </p>
