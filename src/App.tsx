@@ -1,19 +1,29 @@
-import { useState } from 'react'
-import { Dialog, DialogPanel } from '@headlessui/react'
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
+import { href } from 'react-router-dom';
 import './App.css'
-import Footer from "@/components/Footer";
-
-const navigation = [
-  { name: 'Pavimentos', href: '#' },
-  { name: 'Rodapiés y Perfiles', href: '#' },
-  { name: 'Paneles decorativos', href: '#' },
-  { name: 'Jardines verticales', href: '#' },
-  { name: 'Jardines verticales', href: '#' },
-]
+import BentoGrid from './components/BentoGrid';
 
 function App() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  const items1 = [
+  {
+    title: "Realismo visual",
+    description: "Texturas sincronizadas...",
+    rowSpan: 2,
+    colSpan: 2,
+    photo: {
+      photoUrl: "/14.jpg",
+      photoStyle: "hola"
+    },
+    href: "#",
+    style: "left"
+  },
+  {
+    title: "Durabilidad",
+    description: "Resistente al uso intensivo",
+    rowSpan: 2,
+    style: "middle"
+  },
+];
   const items = [
     { title: "Roble Llanos", price: "29,48 €/m²", img: "/2.jpg", description: "El destaca por sus tonos roble medios y naturales que aportanRoble Llanos\n" +
         "equilibrio, elegancia y calidez al espacio. Su color es muy versátil y permite\n" +
@@ -66,89 +76,7 @@ function App() {
 
   ];
   return (
-    <div className="bg-white dark:bg-stone-950 w-full">
-      <header className="absolute inset-x-0 top-0 z-50">
-        <nav aria-label="Global" className="flex items-center justify-between p-6 lg:px-8">
-          <div className="flex lg:flex-1">
-            <a href="#" className="-m-1.5 p-1.5">
-              <span className="sr-only">Your Company</span>
-              <img
-                alt=""
-                src="/logo.webp"
-                className="h-16 w-auto bg-[#E9C886]"
-              />
-            </a>
-          </div>
-          <div className="flex lg:hidden">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 dark:text-gray-200"
-            >
-              <span className="sr-only">Open main menu</span>
-              <Bars3Icon aria-hidden="true" className="size-6" />
-            </button>
-          </div>
-          <div className="hidden lg:flex lg:gap-x-12">
-            {navigation.map((item) => (
-              <a key={item.name} href={item.href} className="text-sm/6 font-semibold dark:text-white cursor-pointer">
-                {item.name}
-              </a>
-            ))}
-          </div>
-          <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-            <a href="#" className="text-sm/6 font-semibold dark:text-white">
-              Log in <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
-        </nav>
-        <Dialog open={mobileMenuOpen} onClose={setMobileMenuOpen} className="lg:hidden">
-          <div className="fixed inset-0 z-50" />
-          <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-gray-900 p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-100/10">
-            <div className="flex items-center justify-between">
-              <a href="#" className="-m-1.5 p-1.5">
-                <span className="sr-only">Your Company</span>
-                <img
-                  alt=""
-                  src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
-                  className="h-8 w-auto"
-                />
-              </a>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                className="-m-2.5 rounded-md p-2.5 text-gray-200"
-              >
-                <span className="sr-only">Close menu</span>
-                <XMarkIcon aria-hidden="true" className="size-6" />
-              </button>
-            </div>
-            <div className="mt-6 flow-root">
-              <div className="-my-6 divide-y divide-white/10">
-                <div className="space-y-2 py-6">
-                  {navigation.map((item) => (
-                    <a
-                      key={item.name}
-                      href={item.href}
-                      className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-white hover:bg-white/5"
-                    >
-                      {item.name}
-                    </a>
-                  ))}
-                </div>
-                <div className="py-6">
-                  <a
-                    href="#"
-                    className="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-white hover:bg-white/5"
-                  >
-                    Log in
-                  </a>
-                </div>
-              </div>
-            </div>
-          </DialogPanel>
-        </Dialog>
-      </header>
+    <div className="bg-stone-950 w-full">
       <div className="flex items-center justify-center w-full">
         <div className="my-30 w-[95%] flex flex-col gap-24 sm:gap-32 items-center justify-center bg-stone-950">
           <div className="overflow-hidden w-full lg:max-w-7xl lg:px-8">
@@ -175,6 +103,10 @@ function App() {
               </div>
             </div>
           </div>
+
+        <BentoGrid  items={items1} title='Prueba' rows={3} columns={3} />
+
+
           <div className="">
             <div className="mx-auto max-w-2xl px-6 lg:max-w-7xl lg:px-8">
               <p className="mx-auto mt-2 text-center text-4xl font-semibold tracking-tight text-balance text-[#E3BE97] sm:text-5xl">
@@ -360,7 +292,7 @@ function App() {
                 <li key={index} className={`${item.onStock ? 'bg-stone-800 transition-all ease-in-out duration-500 hover:scale-[102%] hover:bg-stone-900 cursor-pointer' : 'bg-stone-900 cursor-not-allowed'} p-3 border overflow-hidden border-[#000000]/10 lg:w-87 w-75 gap-4 shadow-2xl rounded-xl flex flex-col items-start`}>
                   <div className="w-full relative aspect-3/2 overflow-hidden rounded-lg">
                     {!item.onStock && (
-                      <div className="absolute bottom-3 right-3 bg-stone-950 px-3 py-1 rounded-md">
+                      <div className="absolute bottom-3 right-3 bg-stone-950 text-white px-3 py-1 rounded-md">
                         Sin stock
                       </div>
                     )}
@@ -393,7 +325,6 @@ function App() {
         </div>
       </div>
       <div  className="my-30"></div>
-      <Footer />
     </div>
   )
 }

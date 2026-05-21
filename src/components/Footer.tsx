@@ -1,4 +1,3 @@
-
 const Footer = () => {
 
   const lists= [
@@ -30,8 +29,12 @@ const Footer = () => {
 
   return (
     <div className="flex gap-8 p-10 rounded-t-3xl justify-between bg-stone-900">
-      <div className="flex flex-col">
-        <h2 className="text-[#E9C886] font-bold text-2xl text-left">ALMA’S STEPS</h2>
+      <div className="flex items-start justify-start">
+        <img
+                alt=""
+                src="/logo.png"
+                className="h-48 w-auto"
+              />
       </div>
       <div className="flex gap-8">
         {
@@ -40,7 +43,7 @@ const Footer = () => {
               <p className="font-semibold text-white">{list.title}</p>
               <ul className="flex flex-col items-start gap-2.5">
                 {list.links.map((link, i) => (
-                  <li className="text-left hover:text-white transition-all ease-in-out duration-500 cursor-pointer" key={i}>{link}</li>
+                  <li className="text-left hover:text-white text-gray-400 transition-all ease-in-out duration-500 cursor-pointer" key={i}>{link}</li>
                 ))}
               </ul>
             </div>
