@@ -58,7 +58,7 @@ const BentoGrid = ({items, rows, columns, title}: BentoGridProps) => (
                     <div className={`absolute inset-px rounded-lg bg-stone-800 ${getCssByStyle(item.style)}`}>
                     <div className={`relative flex flex-col overflow-hidden rounded-[calc(var(--radius-lg)+1px)] ${getCssByStyle(item.style)}`}>
                         <div className="px-8 pt-8 pb-3 sm:px-10 sm:pt-10 sm:pb-0 w-full flex flex-col items-center justify-center">
-                            {item.href ? 
+                            {item.href ?
                                 <a className="mt-2 text-lg font-medium tracking-tight text-white text-center cursor-pointer transition-all duration-500 ease-in-out hover:text-[#E3BE97] after:content-['_↗']">
                                     {item.title}
                                 </a>
@@ -67,7 +67,7 @@ const BentoGrid = ({items, rows, columns, title}: BentoGridProps) => (
                                     {item.title}
                                 </p>
                             }
-                            
+
                             <p className="mt-2 max-w-lg text-sm/6 text-gray-400 max-lg:text-center">
                                 {item.description}
                             </p>
