@@ -4,7 +4,7 @@ import { Outlet } from "react-router-dom";
 
 const MainLayout = () => {
   return (
-    <div className="bg-stone-950">
+    <div className="bg-[#0D0D0D]">
       <Header />
       <main>
         <Outlet />

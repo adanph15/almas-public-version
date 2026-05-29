@@ -1,6 +1,7 @@
 import './App.css'
-import BentoGrid from './components/BentoGrid';
 import Categoryes from '@/components/Categoryes';
+import Collections from '@/pages/Home/components/Collections';
+import Faqs from '@/pages/Home/components/Faqs';
 
 function App() {
 
@@ -90,14 +91,22 @@ function App() {
   ];
 
   return (
-    <div className="bg-stone-950 text-white cyber-pattern flex flex-col items-center justify-start w-full">
-      <div className="my-30"></div>
-      {/*hero*/}
-      <div className="group flex relative lg:h-200  h-200 flex-col items-center gap-2 justify-center w-full">
-        <h1 className="text-9xl font-extrabold z-40">Alma's Steps</h1>
-        <h2 className="text-4xl font-bold z-40">Especialistas en Pavimentos</h2>
-        <div
-          className="
+    <div className="bg-stone-950 h-screen overflow-y-scroll snap-y snap-mandatory">
+      <section className="h-screen snap-start">
+        <div className="group flex relative h-150 flex-col items-center gap-2 justify-center w-full">
+          <h1 className="text-9xl font-extrabold z-40 font-serif text-center">
+            <span className="underline decoration-2 decoration-[#E3BE97]">
+              Alma's
+            </span>{' '}
+            <span className="underline decoration-2 decoration-[#E3BE97]">
+              Steps
+            </span>
+          </h1>
+          <h2 className="text-4xl font-bold z-40 font-display">
+            Especialistas en Pavimentos
+          </h2>
+          <div
+            className="
             absolute rounded-4xl z-10 w-45 h-65 bg-gray-900
 
             top-1/2 left-1/2
@@ -109,21 +118,22 @@ function App() {
 
             transition-all duration-1000 ease-in-out
 
-            group-hover:opacity-100
+            group-hover:lg:opacity-100
             group-hover:scale-100
             group-hover:skew-x-6 group-hover:skew-y-3
-            group-hover:translate-x-120 group-hover:translate-y-10
+            group-hover:translate-x-30 group-hover:translate-y-40
+            group-hover:lg:translate-x-120 group-hover:lg:translate-y-10
           "
-          style={{
-            backgroundImage: "url('/1.webp')",
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
-          }}
-        />
+            style={{
+              backgroundImage: "url('/1.webp')",
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+            }}
+          />
 
-        <div
-          className="
+          <div
+            className="
             absolute rounded-4xl z-10 w-45 h-65 bg-gray-900
             top-1/2 left-1/2
             -translate-x-1/2 -translate-y-1/2
@@ -134,21 +144,22 @@ function App() {
 
             transition-all duration-1000 ease-in-out
 
-            group-hover:opacity-100
+            group-hover:lg:opacity-100
             group-hover:scale-100
             {/*group-hover:skew-x-5 group-hover:skew-y-10*/}
-            group-hover:translate-x-180 group-hover:translate-y-25
+            group-hover:translate-x-30 group-hover:-translate-y-75
+            group-hover:lg:translate-x-180 group-hover:lg:translate-y-25
           "
-          style={{
-            backgroundImage: "url('/1.webp')",
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
-          }}
-        />
+            style={{
+              backgroundImage: "url('/1.webp')",
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+            }}
+          />
 
-        <div
-          className="
+          <div
+            className="
             absolute rounded-4xl z-10 w-45 h-65 bg-gray-900
             top-1/2 left-1/2
             -translate-x-1/2 -translate-y-1/2
@@ -159,21 +170,21 @@ function App() {
 
             transition-all duration-1000 ease-in-out
 
-            group-hover:opacity-100
+            group-hover:lg:opacity-100
             group-hover:scale-100
             {/*group-hover:skew-x-5 group-hover:skew-y-10*/}
-            group-hover:-translate-x-220 group-hover:-translate-y-25
+            group-hover:lg:-translate-x-220 group-hover:lg:-translate-y-25
           "
-          style={{
-            backgroundImage: "url('/1.webp')",
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
-          }}
-        />
+            style={{
+              backgroundImage: "url('/1.webp')",
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+            }}
+          />
 
-        <div
-          className="
+          <div
+            className="
             absolute rounded-4xl z-10 w-45 h-65 bg-gray-900
             top-1/2 left-1/2
             -translate-x-1/2 -translate-y-1/2
@@ -184,63 +195,35 @@ function App() {
 
             transition-all duration-1000 ease-in-out
 
-            group-hover:opacity-100
+            group-hover:lg:opacity-100
             group-hover:scale-100
             {/*group-hover:skew-x-5 group-hover:skew-y-10*/}
-            group-hover:-translate-x-150 group-hover:translate-y-10
+            group-hover:lg:-translate-x-150 group-hover:lg:translate-y-10
           "
-          style={{
-            backgroundImage: "url('/1.webp')",
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
-          }}
-        />
-      </div>
-
-      <Categoryes />
-
-      <div className="colecctions flex-col flex gap-10 items-center w-full h-200">
-        <h2 className="text-7xl font-extrabold">Colecciones</h2>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mx-50">
-          <div className="relative flex flex-col justify-between p-4 gap-4 rounded-4xl bg-white/10 border border-white/20 backdrop-blur-md shadow-[0_25px_25px_rgba(0,0,0,0.2)]">
-            <div>
-              <p className="">Pavimentos</p>
-              <p className="">
-                Suelos técnicos y decorativos de alta resistencia para interior
-                y exterior, con acabados en madera, piedra o cerámica.
-              </p>
-            </div>
-            <img className="rounded-3xl h-60 w-full" src={'/2.jpg'} />
-          </div>
-          <div className="relative p-4 rounded-4xl bg-white/10 border border-white/20 backdrop-blur-md shadow-[0_25px_25px_rgba(0,0,0,0.2)]">
-            <p>Rodapiés y Perfiles</p>
-            <p>
-              Soluciones de remate y transición que aportan continuidad estética
-              y protección en encuentros de superficies.
-            </p>
-            <img className="rounded-b-4xl h-40 w-full" src={'/2.jpg'} />
-          </div>
-          <div className="relative p-4 rounded-4xl bg-white/10 border border-white/20 backdrop-blur-md shadow-[0_25px_25px_rgba(0,0,0,0.2)]">
-            <p>Paneles decorativos</p>
-            <p>
-              Revestimientos murales con diseños tridimensionales que
-              transforman espacios interiores con textura y profundidad.
-            </p>
-            <img className="rounded-b-4xl h-40 w-full" src={'/2.jpg'} />
-          </div>
-          <div className="relative p-4 rounded-4xl bg-white/10 border border-white/20 backdrop-blur-md shadow-[0_25px_25px_rgba(0,0,0,0.2)]">
-            <p>Jardines verticales</p>
-            <p>
-              Sistemas vegetales verticales naturales o preservados que aportan
-              frescura, acústica y diseño biophilic a cualquier entorno.
-            </p>
-            <img className="rounded-b-4xl h-40 w-full" src={'/2.jpg'} />
-          </div>
+            style={{
+              backgroundImage: "url('/1.webp')",
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+            }}
+          />
         </div>
-      </div>
+      </section>
 
-      <div className="my-30"></div>
+      {/* CATEGORYES */}
+      <section className="h-screen snap-start">
+        <Categoryes />
+      </section>
+
+      {/* COLLECTIONS */}
+      <section className="h-screen snap-start">
+        <Collections />
+      </section>
+
+      {/* FAQS */}
+      <section className="h-screen snap-start">
+        <Faqs />
+      </section>
     </div>
   );
 }

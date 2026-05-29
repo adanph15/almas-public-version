@@ -23,8 +23,8 @@ const Header = () => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     
     return (
-        <header className=" inset-x-0 top-0 sticky z-50 bg-stone-950">
-        <nav aria-label="Global" className="flex items-center justify-between p-6 lg:px-8">
+        <header className=" inset-x-0 top-0 sticky z-50 bg-[#0D0D0D]  border-b border-[#2A2A2A]">
+        <nav aria-label="Global" className="flex items-center justify-between px-6 lg:px-8">
           <div className="flex lg:flex-1">
             <a href="#" className="-m-1.5 p-1.5">
               <span className="sr-only">Alma's Steps</span>

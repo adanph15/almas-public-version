@@ -1,37 +1,85 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Akt:wght@100..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap');
+
+@font-face {
+  font-family: "ZTNature";
+  src: url("./assets/fonts/ZTNature-Thin.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ZTNature";
+  src: url("./assets/fonts/ZTNature-ThinItalic.ttf") format("truetype");
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "ZTNature";
+  src: url("./assets/fonts/ZTNature-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ZTNature";
+  src: url("./assets/fonts/ZTNature-MediumItalic.ttf") format("truetype");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "ZTNature";
+  src: url("./assets/fonts/ZTNature-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ZTNature";
+  src: url("./assets/fonts/ZTNature-BlackItalic.ttf") format("truetype");
+  font-weight: 900;
+  font-style: italic;
+}
+
+/* =========================
+   BONFIRE GLISTEN
+========================= */
+
+@font-face {
+  font-family: "Bonfire Glisten";
+  src: url("./assets/fonts/Bonfire Glisten.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@theme {
+  --font-sans: "ZTNature", system-ui, sans-serif;
+  --font-display: "Bonfire Glisten", serif;
+}
+
+
 
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #0c0a09 ;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --color-base: #0D0D0D;
+  --color-base-secondary: #1A1A1A;
+  --color-base-card: #2A2A2A;
+
+  /* Text */
+  --color-text-primary: #F5F5F5;
+  --color-text-secondary: #CFCFCF;
+  --color-text-tertiary: #9A9A9A;
+
+  /* Accent */
+  --color-accent: #E3BE97;
+  --color-accent-light: #F1D9BD;
+  --color-accent-dark: #C9A47F;
+  --color-accent-deep: #A88463;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -70,34 +118,19 @@ body {
   margin: 0;
   font-family: "Akt", sans-serif;
   background-color: #0c0a09 ;
+  text-align: left;
 }
 
 h1,
 h2 {
   font-family: "Noto Serif", serif;
-  font-weight: 500;
-  color: var(--text-h);
 }
 
 h1 {
-  font-size: 56px;
   letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-  font-family: "Noto Serif", serif;
 }
 h2 {
-  font-size: 24px;
-  line-height: 118%;
   letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-  font-family: "Noto Serif", serif;
 }
 p ,a{
   margin: 0;

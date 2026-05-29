@@ -1,30 +1,43 @@
-import { createBrowserRouter } from "react-router-dom";
-import App from "../App";
-import Pavimentos from "@/pages/Pavimentos";
-import MainLayout from "@/layouts/MainLayout";
+import { createBrowserRouter } from 'react-router-dom';
+import MainLayout from '@/layouts/MainLayout';
+import SnapLayout from '@/layouts/SnapLayout';
+
+import Home from '@/pages/Home/Home';
+import Hero from '@/pages/Hero/Hero';
+import { PavimentosPage } from '@/pages/Pavimentos/PavimentosPage';
 import { Prueba } from '@/pages/Prueba';
-// import Home from "../pages/Home";
-// import About from "../pages/About";
+import Product from '@/pages/Product/Product'; // 👈 NUEVO
 
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <MainLayout />,
-    // errorElement: <NotFound />,
     children: [
-      {
-        index: true, // "/"
-        element: <App />,
-      },
+      { path: '/2', element: <Hero /> },
+
       {
         path: 'pavimentos',
-        element: <Pavimentos />,
+        element: <PavimentosPage />,
       },
       {
         path: 'prueba',
         element: <Prueba />,
       },
 
+      {
+        path: 'product/:id',
+        element: <Product />,
+      },
+    ],
+  },
+
+  {
+    element: <SnapLayout />,
+    children: [
+      {
+        index: true,
+        element: <Home />,
+      },
     ],
   },
 ]);
