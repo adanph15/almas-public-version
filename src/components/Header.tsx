@@ -31,7 +31,7 @@ const Header = () => {
               <img
                 alt=""
                 src="/logo.png"
-                className="h-24 w-auto"
+                className="h-16 w-auto"
               />
             </a>
           </div>
@@ -47,14 +47,14 @@ const Header = () => {
           </div>
           <div className="hidden lg:flex lg:gap-x-12">
             {navigation.map((item) => (
-              <a key={item.name} href={item.href} className="text-sm/6 font-semibold dark:text-white cursor-pointer">
+              <a key={item.name} href={item.href} className="text-sm/6 font-sans! font-medium text-[#CFCFCF] hover:text-[#E9C886] transition-all duration-500 ease-in-out cursor-pointer">
                 {item.name}
               </a>
             ))}
           </div>
           <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-            <a href="#" className="text-sm/6 font-semibold dark:text-white">
-              Log in <span aria-hidden="true">&rarr;</span>
+            <a href="#" className="text-sm/6 font-sans! font-semibold text-[#CFCFCF] hover:text-[#E9C886] transition-all duration-500 ease-in-out ">
+              Iniciar sesión <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
         </nav>

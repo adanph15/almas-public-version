@@ -25,7 +25,7 @@ export const SocialProof = () => {
   const years = useCountUp(10, 2000, 0, isVisible);
 
   return (
-    <section ref={ref} className="w-full bg-[#0D0D0D] py-20 border-t border-[#2A2A2A]">
+    <section ref={ref} className="w-full bg-[#0D0D0D] pb-20">
       <div className="max-w-7xl mx-auto px-6">
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-16 text-center">
@@ -57,7 +57,7 @@ export const SocialProof = () => {
           {testimonials.map((item) => (
             <div
               key={item.name}
-              className="bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl p-6"
+              className="bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl p-6 shadow-[0_10px_15px_-3px_rgba(0,0,0,0.6),0_4px_6px_-4px_rgba(255,255,255,0.05)]"
             >
               {/* Estrellas */}
               <div className="flex mb-4 w-full justify-center text-2xl text-[#E9C886]">
