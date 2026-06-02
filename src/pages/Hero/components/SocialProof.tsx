@@ -25,30 +25,30 @@ export const SocialProof = () => {
   const years = useCountUp(10, 2000, 0, isVisible);
 
   return (
-    <section ref={ref} className="w-full bg-[#0D0D0D] pb-20">
+    <section ref={ref} className="w-full bg-[#0D0D0D]">
       <div className="max-w-7xl mx-auto px-6">
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-16 text-center">
           
           <div>
-            <p className="text-4xl font-semibold text-[#E9C886]">
+            <p className="text-4xl font-sans! font-semibold text-[#E9C886]">
               +{Math.floor(projects)}
             </p>
-            <p className="text-sm text-[#9A9A9A] mt-2">Proyectos realizados</p>
+            <p className="text-sm font-sans! text-[#9A9A9A] mt-2">Proyectos realizados</p>
           </div>
 
           <div>
-            <p className="text-4xl font-semibold text-[#E9C886]">
+            <p className="text-4xl font-sans! font-semibold text-[#E9C886]">
               {rating.toFixed(1)}/5
             </p>
-            <p className="text-sm text-[#9A9A9A] mt-2">Valoración media</p>
+            <p className="text-sm font-sans! text-[#9A9A9A] mt-2">Valoración media</p>
           </div>
 
           <div>
-            <p className="text-4xl font-semibold text-[#E9C886]">
+            <p className="text-4xl font-sans! font-semibold text-[#E9C886]">
               +{Math.floor(years)}
             </p>
-            <p className="text-sm text-[#9A9A9A] mt-2">Años de experiencia</p>
+            <p className="text-sm font-sans! text-[#9A9A9A] mt-2">Años de experiencia</p>
           </div>
 
         </div>
@@ -64,11 +64,11 @@ export const SocialProof = () => {
                 {"★★★★★"}
               </div>
 
-              <p className="text-sm text-[#CFCFCF] mb-4">
+              <p className="text-sm font-sans! text-[#CFCFCF] mb-4">
                 "{item.text}"
               </p>
 
-              <p className="text-xs text-[#9A9A9A]">
+              <p className="text-xs font-sans! text-[#9A9A9A]">
                 — {item.name}
               </p>
             </div>

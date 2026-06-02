@@ -57,17 +57,17 @@ const Footer = () => {
             <h3 className="text-xl text-left underline decoration-[#E9C886] font-semibold tracking-tight font-serif text-[#F5F5F5]">
               Alma's Steps
             </h3>
-            <p className="text-sm text-left text-[#CFCFCF] max-w-xs">
+            <p className="text-sm font-sans! text-left text-[#CFCFCF] max-w-xs">
               Pavimentos, rodapiés, paneles decorativos y jardines verticales
               para proyectos modernos y exigentes.
             </p>
           </div>
 
           <div>
-            <h4 className="text-sm text-left font-semibold text-[#E9C886] mb-4">
+            <h4 className="text-sm text-left font-sans! font-semibold text-[#E9C886] mb-4">
               Navegación
             </h4>
-            <ul className="space-y-2 text-left text-sm text-[#CFCFCF]">
+            <ul className="space-y-2 text-left font-sans! text-sm text-[#CFCFCF]">
               <li className="hover:text-[#E3BE97] cursor-pointer transition-colors duration-300">Inicio</li>
               <li className="hover:text-[#E3BE97] cursor-pointer transition-colors duration-300">Pavimentos</li>
               <li className="hover:text-[#E3BE97] cursor-pointer transition-colors duration-300">Rodapiés y perfiles</li>
@@ -77,10 +77,10 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-sm text-left font-semibold text-[#E9C886] mb-4">
+            <h4 className="text-sm text-left font-sans! font-semibold text-[#E9C886] mb-4">
               Ayuda
             </h4>
-            <ul className="space-y-2 text-left text-sm text-[#CFCFCF]">
+            <ul className="space-y-2 text-left font-sans! text-sm text-[#CFCFCF]">
               <li className="hover:text-[#E3BE97] cursor-pointer transition-colors duration-300">Preguntas frecuentes</li>
               <li className="hover:text-[#E3BE97] cursor-pointer transition-colors duration-300">Envíos y devoluciones</li>
               <li className="hover:text-[#E3BE97] cursor-pointer transition-colors duration-300">Condiciones de compra</li>
@@ -89,10 +89,10 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-sm text-left font-semibold text-[#E9C886] mb-4">
+            <h4 className="text-sm text-left font-sans! font-semibold text-[#E9C886] mb-4">
               Contacto
             </h4>
-            <ul className="space-y-2 text-left text-sm text-[#CFCFCF]">
+            <ul className="space-y-2 text-left font-sans! text-sm text-[#CFCFCF]">
               <li>info@tumarca.com</li>
               <li>+34 600 000 000</li>
               <li>Atención de lunes a viernes</li>
@@ -101,7 +101,7 @@ const Footer = () => {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between pt-6 gap-4">
-          <p className="text-xs text-left text-[#CFCFCF]">
+          <p className="text-xs font-sans! text-left text-[#CFCFCF]">
             © {new Date().getFullYear()} Alma's Steps. Todos los derechos
             reservados.
           </p>

@@ -112,8 +112,8 @@ export const Hero = () => {
         backgroundImage: "url('/hero.jpg')",
         backgroundPosition: "center",
         backgroundSize: "cover",
-        transform: `translateY(${y * -1}px)`,
-        transition: "transform 0.1s linear",
+        // transform: `translateY(${y * -1}px)`,
+        // transition: "transform 0.1s linear",
       }}
     >
   <div className="absolute inset-0 bg-linear-to-b from-black/40 via-black/60 to-black/80" />

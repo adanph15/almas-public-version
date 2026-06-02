@@ -47,7 +47,7 @@ const features = [
 export const WhyChooseUs = () => {
   const { ref, isVisible } = useInView();
   return (
-    <section className="w-full pt-10">
+    <section className="w-full">
       <div className="max-w-7xl mx-auto px-6">
         <h2 className="text-2xl text-left font-sans! lg:text-4xl font-medium text-[#CFCFCF] mb-4">
           La diferencia está en el detalle
@@ -82,21 +82,14 @@ export const WhyChooseUs = () => {
                 {item.icon}
               </div>
 
-              <p className="text-lg text-[#CFCFCF] mb-4">
+              <p className="text-lg font-sans! text-[#CFCFCF] mb-2">
                 {item.title}
               </p>
 
-              <p className="text-base text-[#9A9A9A]">
+              <p className="text-base font-sans! text-[#9A9A9A]">
                 {item.description}
               </p>
             </div>
-            // <div key={item.title} className="space-y-4">
-            //   {item.icon}
-            //   <h3 className="text-lg text-left font-medium text-[#CFCFCF]">
-            //     {item.title}
-            //   </h3>
-            //   <p className="text-sm text-left text-[#9A9A9A]">{item.description}</p>
-            // </div>
           ))}
         </div>
       </div>

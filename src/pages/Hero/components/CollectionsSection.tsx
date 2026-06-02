@@ -32,7 +32,7 @@ export const CollectionsSection = () => {
   const { ref, isVisible } = useInView();
   
   return (
-    <section className="w-full bg-[#0D0D0D] py-20">
+    <section className="w-full">
       <div className="max-w-7xl mx-auto px-6">
         <h2 className="text-2xl text-left lg:text-4xl font-sans! font-medium text-[#EDEDED] mb-12">
           Colecciones pensadas para el detalle
