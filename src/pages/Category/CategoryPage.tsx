@@ -37,7 +37,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category }) => {
 const CategorySkeleton: React.FC = () => {
   return (
     <div className="skeleton">
-      <div className="skeleton-hero"></div>
+      <div className="w-full relative border-b border-[#2A2A2A] pt-32 sm:pt-48 lg:pt-64"/>
       <div className="skeleton-grid"></div>
       <div className="skeleton-info"></div>
       <div className="skeleton-cta"></div>
