@@ -5,25 +5,25 @@ const collections = [
     title: "Pavimentos",
     description: "Colecciones de suelos para proyectos modernos y duraderos.",
     image: "/100.jpg",
-    href: "/pavimentos",
+    href: "coleccion/pavimentos",
   },
   {
     title: "Rodapiés y perfiles",
     description: "Acabados que elevan el diseño y protegen cada espacio.",
     image: "/101.webp",
-    href: "/rodapies-y-perfiles",
+    href: "coleccion/rodapies-perfiles",
   },
   {
     title: "Paneles decorativos",
     description: "Revestimientos que transforman paredes en piezas de diseño.",
     image: "/102.jpg",
-    href: "/paneles-decorativos",
+    href: "coleccion/paneles-decorativos",
   },
   {
     title: "Jardines verticales",
     description: "Naturaleza estética sin mantenimiento para interiores premium.",
     image: "/103.jpg",
-    href: "/jardines-verticales",
+    href: "coleccion/jardines-verticales",
   },
 ];
 

@@ -4,6 +4,7 @@ import Home from '@/pages/Home/Home';
 import { PavimentosPage } from '@/pages/Pavimentos/PavimentosPage';
 import { Prueba } from '@/pages/Prueba';
 import Product from '@/pages/Product/Product'; // 👈 NUEVO
+import { CategoryRoute } from '@/pages/Category/router/CategoryRoute';
 
 export const router = createBrowserRouter([
   {
@@ -13,6 +14,11 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <Home />,
+      },
+
+       {
+        path: 'coleccion/:category',
+        element: <CategoryRoute />,
       },
 
       {

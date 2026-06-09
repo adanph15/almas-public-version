@@ -5,19 +5,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 const navigation = [
-  { name: 'Pavimentos', href: '/pavimentos' },
-  { name: 'Rodapiés y Perfiles', href: '#' },
-  { name: 'Paneles decorativos', href: '#' },
-  { name: 'Jardines verticales', href: '#' },
-  { name: 'Jardines verticales', href: '#' },
+  { name: 'Pavimentos', href: '/coleccion/pavimentos' },
+  { name: 'Rodapiés y Perfiles', href: '/coleccion/rodapies-perfiles' },
+  { name: 'Paneles decorativos', href: '/coleccion/paneles-decorativos' },
+  { name: 'Jardines verticales', href: '/coleccion/jardines-verticales' },
 ]
-
-
-
-        {/* <nav>
-          <Link to="/">Home</Link> |{" "}
-          <Link to="/about">About</Link>
-        </nav> */}
 
 const Header = () => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -26,7 +18,7 @@ const Header = () => {
         <header className=" inset-x-0 top-0 sticky z-50 bg-[#0D0D0D]  border-b border-[#2A2A2A]">
         <nav aria-label="Global" className="flex items-center justify-between px-6 lg:px-8">
           <div className="flex lg:flex-1">
-            <a href="#" className="-m-1.5 p-1.5">
+            <a href="/" className="-m-1.5 p-1.5 cursor-pointer!">
               <span className="sr-only">Alma's Steps</span>
               <img
                 alt=""
@@ -47,7 +39,7 @@ const Header = () => {
           </div>
           <div className="hidden lg:flex lg:gap-x-12">
             {navigation.map((item) => (
-              <a key={item.name} href={item.href} className="text-sm/6 font-sans! font-medium text-[#CFCFCF] hover:text-[#E9C886] transition-all duration-500 ease-in-out cursor-pointer">
+              <a key={item.name} href={item.href} className="cursor-pointer! text-sm/6 font-sans! font-medium text-[#CFCFCF] hover:text-[#E9C886] transition-all duration-500 ease-in-out">
                 {item.name}
               </a>
             ))}

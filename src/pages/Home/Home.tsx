@@ -7,7 +7,7 @@ import "../../index.css"
 
 const Divider = () => (
   <div className="w-full flex justify-center py-16">
-    <div className="h-[2px] w-40 bg-white/10 rounded-full" />
+    <div className="h-0.5 w-40 bg-white/10 rounded-full" />
   </div>
 );
 
