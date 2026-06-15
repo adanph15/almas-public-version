@@ -26,34 +26,10 @@ const Footer = () => {
   ];
 
   return (
-    // <div className="flex gap-8 p-10 rounded-t-3xl justify-between bg-stone-950">
-    //   <div className="flex items-start justify-start">
-    //     <img
-    //             alt=""
-    //             src="/logo.png"
-    //             className="h-48 w-auto"
-    //           />
-    //   </div>
-    //   <div className="flex gap-8">
-    //     {
-    //       lists.map((list) => (
-    //         <div className="flex flex-col items-start gap-4 max-w-md">
-    //           <p className="font-semibold text-white">{list.title}</p>
-    //           <ul className="flex flex-col items-start gap-2.5">
-    //             {list.links.map((link, i) => (
-    //               <li className="text-left hover:text-white text-gray-400 transition-all ease-in-out duration-500 cursor-pointer" key={i}>{link}</li>
-    //             ))}
-    //           </ul>
-    //         </div>
-    //         )
-    //       )
-    //     }
-    //   </div>
-    // </div>
     <footer className="w-full bg-[#1A1A1A] border-t border-[#2A2A2A] text-neutral-200 pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-neutral-800">
-          <div className="space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 pb-12 border-b border-neutral-800">
+          <div className="space-y-4 sm:col-span-2 md:col-span-1">
             <h3 className="text-xl text-left underline decoration-[#E9C886] font-semibold tracking-tight font-serif text-[#F5F5F5]">
               Alma's Steps
             </h3>

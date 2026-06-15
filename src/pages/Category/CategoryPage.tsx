@@ -4,11 +4,11 @@ import { categoryData } from "../../data/categoryData";
 const CategoryHero = lazy(() => import("./components/CategoryHero"));
 const CategoryGrid = lazy(() => import("./components/CategoryGrid"));
 const CategoryInfo = lazy(() => import("./components/CategoryInfo"));
-const CategoryCTA = lazy(() => import("./components/CategoryCTA"));
 
 interface CategoryPageProps {
   category: string;
 }
+
 
 export const CategoryPage: React.FC<CategoryPageProps> = ({ category }) => {
   const data = categoryData[category];
@@ -18,17 +18,16 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category }) => {
   return (
     <Suspense fallback={<CategorySkeleton />}>
         <CategoryHero
-            title={data.heroTitle}
-            subtitle={data.heroSubtitle}
-            image={data.heroImage}
+          title={data.heroTitle}
+          subtitle={data.heroSubtitle}
+          image={data.heroImage}
+        />
+        <CategoryInfo
+          title={data.infoTitle}
+          description={data.infoDescription}
+          paragraphs={data.infoParagraphs}
         />
         <CategoryGrid products={data.products} />
-        <CategoryInfo
-            title={data.infoTitle}
-            description={data.infoDescription}
-            paragraphs={data.infoParagraphs}
-        />
-        <CategoryCTA title={data.ctaTitle} />
     </Suspense>
   );
 };
