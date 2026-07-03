@@ -28,7 +28,7 @@ export interface CategoryContent {
 export const categoryData: Record<string, CategoryContent> = {
   pavimentos: {
     heroTitle: "Pavimentos",
-    heroSubtitle: "Diseñados para durar",
+    heroSubtitle: "Renueva tus espacios con pavimentos que combinan diseño y rendimiento. Elige entre una amplia variedad de estilos, texturas y materiales pensados para transformar cualquier ambiente con elegancia y funcionalidad.",
     heroImage: "/img/pavimentos-hero.jpg",
     products: [
       {
