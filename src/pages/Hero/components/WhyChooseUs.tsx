@@ -1,5 +1,4 @@
 import { useInView } from "@/hooks/useInView";
-import React from "react";
 
 const features = [
   {
@@ -46,6 +45,7 @@ const features = [
 
 export const WhyChooseUs = () => {
   const { ref, isVisible } = useInView();
+  
   return (
     <section className="w-full">
       <div className="max-w-7xl mx-auto px-6">
@@ -56,41 +56,64 @@ export const WhyChooseUs = () => {
           Razones para elegir Almas Steps
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mt-10">
-          {features.map((item, index) => (
-            <div
-              ref={ref}
-              key={item.title}
-              className={`
-                bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl p-10 
-                flex flex-col items-center text-center gap-4
-                shadow-[0_10px_15px_-3px_rgba(0,0,0,0.6),0_4px_6px_-4px_rgba(255,255,255,0.05)]
+        <div className="w-full flex flex-col md:flex-row gap-10 lg:gap-10 items-center mt-10 lg:h-126">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:h-126">
+            {features.map((item, index) => (
+              <div
+                ref={ref}
+                key={item.title}
+                className={`
+                  bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl p-6 
+                  flex flex-col items-center text-center gap-4
+                  shadow-[0_10px_15px_-3px_rgba(0,0,0,0.6),0_4px_6px_-4px_rgba(255,255,255,0.05)]
 
-                transition-all duration-1500 ease-out
+                  transition-all duration-1500 ease-out
 
-                ${isVisible 
-                  ? "opacity-100 translate-y-0" 
-                  : "opacity-0 translate-y-10"
-                }
-              `}
-              style={{
-                transitionDelay: `${index * 100}ms`,
-              }}
-            >
-              {/* Estrellas */}
-              <div className=" rounded-lg border border-[#2A2A2A] p-3 text-2xl bg-[#E9C886]">
-                {item.icon}
+                  ${isVisible 
+                    ? "opacity-100 translate-y-0" 
+                    : "opacity-0 translate-y-10"
+                  }
+                `}
+                style={{
+                  transitionDelay: `${index * 100}ms`,
+                }}
+              >
+                {/* Estrellas */}
+                <div className=" rounded-lg border border-[#2A2A2A] text-xl p-2 lg:p-3 lg:text-2xl bg-[#E9C886]">
+                  {item.icon}
+                </div>
+
+                <p className="lg:text-lg text-base font-sans! text-[#CFCFCF] mb-2">
+                  {item.title}
+                </p>
+
+                <p className="lg:text-base text-sm font-sans! text-[#9A9A9A]">
+                  {item.description}
+                </p>
               </div>
-
-              <p className="text-lg font-sans! text-[#CFCFCF] mb-2">
-                {item.title}
-              </p>
-
-              <p className="text-base font-sans! text-[#9A9A9A]">
-                {item.description}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
+          <video
+            autoPlay
+            muted
+            loop
+            controls
+            className={`
+                  border-2 border-[#2A2A2A] rounded-xl
+                  shadow-[0_10px_15px_-3px_rgba(0,0,0,0.6),0_4px_6px_-4px_rgba(255,255,255,0.05)]
+                  transition-all duration-1500 ease-out
+                  lg:h-126 
+                  ${isVisible 
+                    ? "opacity-100 translate-y-0" 
+                    : "opacity-0 translate-y-10"
+                  }
+                `}
+                style={{
+                  transitionDelay: `${5 * 100}ms`,
+                }}
+          >
+            <source src="/videoplayback.mp4" type="video/mp4" />
+          </video>
         </div>
       </div>
     </section>

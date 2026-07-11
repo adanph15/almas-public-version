@@ -13,7 +13,7 @@ const Divider = () => (
 
 const Home = () => {
   return (
-    <div className="w-full flex flex-col gap-15  pb-20">
+    <div className="w-full flex flex-col gap-15 pb-20">
       <Hero />
       <CollectionsSection />
       <Divider />

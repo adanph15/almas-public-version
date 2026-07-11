@@ -66,7 +66,7 @@ const Collections = () => {
   return (
     <div
       ref={ref}
-      className="bg-stone-700 flex-col relative text-white flex p-6 lg:p-16 gap-10 items-center w-full h-full"
+      className="relative flex h-full w-full flex-col items-center gap-10 bg-stone-100 p-6 text-stone-900 transition-colors duration-300 dark:bg-stone-700 dark:text-white lg:p-16"
     >
       <h2 className="text-7xl font-extrabold font-serif">
         Descubre nuestras colecciones
@@ -106,7 +106,7 @@ const Collections = () => {
         ))}
       </div>
 
-      <div className="border-white border-y-8 absolute bottom-0 w-full flex justify-between items-center  bg-stone-950">
+      <div className="absolute bottom-0 flex w-full items-center justify-between border-y-8 border-white bg-stone-200 dark:bg-stone-950">
         <p className="text-left font-serif w-1/3 text-3xl max-w-sm px-12 py-6">
           <span className="font-bold text-[#e3be97]">Servicios</span> para{' '}
           <span className="font-bold text-[#e3be97]">hacer realidad</span> tus{' '}

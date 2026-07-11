@@ -32,7 +32,7 @@ const Faqs = () => {
   ];
 
   return (
-    <div className="colecctions border-b-8 border-white text-white flex flex-col lg:flex-row gap-10 items-start w-full h-full p-6 lg:p-16">
+    <div className="colecctions flex h-full w-full flex-col items-start gap-10 border-b-8 border-white p-6 text-stone-900 transition-colors duration-300 dark:text-white lg:flex-row lg:p-16">
       <div className="lg:h-full w-full lg:w-auto">
         <h2 className="text-7xl font-extrabold font-serif text-center! lg:text-left">
           Preguntas <br /> frecuentes

@@ -2,7 +2,7 @@ import { Suspense, lazy } from "react";
 import { categoryData } from "../../data/categoryData";
 
 const CategoryHero = lazy(() => import("./components/CategoryHero"));
-const CategoryGrid = lazy(() => import("./components/CategoryGrid"));
+const ProductList = lazy(() => import("./components/ProductList/ProductList"));
 const CategoryInfo = lazy(() => import("./components/CategoryInfo"));
 
 interface CategoryPageProps {
@@ -88,7 +88,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category }) => {
           description={data.infoDescription}
           paragraphs={data.infoParagraphs}
         /> */}
-        <CategoryGrid products={data.products} />
+        <ProductList products={data.products} />
     </Suspense>
   );
 };

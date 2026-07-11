@@ -5,6 +5,7 @@ import { PavimentosPage } from '@/pages/Pavimentos/PavimentosPage';
 import { Prueba } from '@/pages/Prueba';
 import Product from '@/pages/Product/Product'; // 👈 NUEVO
 import { CategoryRoute } from '@/pages/Category/router/CategoryRoute';
+import { Shop } from '@/pages/Shop/Shop';
 
 export const router = createBrowserRouter([
   {
@@ -34,6 +35,11 @@ export const router = createBrowserRouter([
         path: 'product/:id',
         element: <Product />,
       },
+
+      {
+        path: 'shop',
+        element: <Shop />,
+      }
     ],
   },
   // {
