@@ -1,168 +1,271 @@
-import { useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
-
-export type Product = {
-  id: string;
-  title: string;
-  description: string;
-  price: number;
-  category: string;
-
-  images: string[];
-};
-
-const DEFAULT_PRODUCT: Product = {
-  id: "default",
-  title: "Pavimento Roble Natural",
-  category: "pavimentos",
-  description:
-    "Acabado elegante con textura realista. Ideal para interiores modernos y proyectos premium"+
-    "Acabado elegante con textura realista. Ideal para interiores modernos y proyectos premium."+
-    "Acabado elegante con textura realista. Ideal para interiores modernos y proyectos premium."+
-    "Acabado elegante con textura realista. Ideal para interiores modernos y proyectos premium."+
-    "Acabado elegante con textura realista. Ideal para interiores modernos y proyectos premium.",
-  price: 49.99,
-  images: ["/100.jpg", "/101.webp", "/102.jpg"],
-};
-
-export const products: Product[] = [
-  {
-    id: "1",
-    title: "Pavimento Roble Natural",
-    description: "Acabado premium para interiores modernos.",
-    price: 49.99,
-    category: "pavimentos",
-    images: ["/100.jpg", "/101.webp", "/102.jpg"],
-  },
-  {
-    id: "2",
-    title: "Pavimento Gris Cemento",
-    description: "Estilo industrial elegante y minimalista.",
-    price: 39.99,
-    category: "pavimentos",
-    images: ["/101.webp", "/103.jpg"],
-  },
-  {
-    id: "3",
-    title: "Panel Decorativo Piedra",
-    description: "Revestimiento premium para paredes.",
-    price: 59.99,
-    category: "paneles",
-    images: ["/102.jpg", "/100.jpg"],
-  },
-];
+import { Link, useParams } from "react-router-dom";
+import { useState } from "react";
+import type { Product as ProductType } from "@/types/Product";
+import { allProducts } from "@/data/productsData";
 
 const Product = () => {
-  const { id } = useParams();
+  const { slug } = useParams<{ slug: string }>();
 
-  const [product, setProduct] = useState<Product | null>(DEFAULT_PRODUCT);
-  const [activeImage, setActiveImage] = useState<string>(DEFAULT_PRODUCT.images[0]);
+  const product = allProducts.find(
+    (item: ProductType) => item.slug === slug
+  );
 
-//   useEffect(() => {
-//     const found = products.find((p) => p.id === id);
+  if (!product) {
+    return (
+      <section className="flex min-h-[60vh] items-center justify-center bg-[#0D0D0D] px-6">
+        <div className="text-center">
+          <h1 className="text-3xl font-semibold text-[#F5F5F5]">
+            Producto no encontrado
+          </h1>
 
-//     if (found) {
-//       setProduct(found);
-//       setActiveImage(found.images[0]);
-//     } else {
-//       // fallback
-//       setProduct(products[0]);
-//       setActiveImage(products[0].images[0]);
-//     }
-//   }, [id]);
+          <p className="mt-3 text-[#9A9A9A]">
+            El producto que buscas no existe o ya no está disponible.
+          </p>
 
-  if (!product) return null;
+          <Link
+            to="/"
+            className="mt-6 inline-block text-[#E9C886] hover:underline"
+          >
+            Volver al inicio
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
-  // 🧠 productos relacionados (misma categoría)
-  const related = products.filter(
-    (p) => p.category === product.category && p.id !== product.id
+  /*
+   * Construimos siempre un array.
+   *
+   * Si existe images y tiene elementos:
+   *   usamos images
+   *
+   * Si no:
+   *   usamos image como única imagen.
+   */
+  const gallery: string[] =
+    product.images && product.images.length > 0
+      ? product.images
+      : [product.image];
+
+  const [activeImage, setActiveImage] = useState<string>(gallery[0]);
+
+  const related = allProducts.filter(
+    (item: ProductType) =>
+      item.category === product.category &&
+      item.id !== product.id
   );
 
   return (
     <section className="w-full bg-[#0D0D0D] py-10 lg:py-20">
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-12">
-        <div className="flex lg:hidden items-center gap-3 justify-between w-full">
-            <h1 className="text-2xl w-full text-left text-[#F5F5F5] font-semibold">
-                {product.title}
-            </h1>
-            <p className="text-xl w-full text-[#E9C886] text-right">
-                {product.price} €
-            </p>
-          </div>
-        <div className="space-y-4 md:flex gap-4">
-          <img
-            src={activeImage}
-            className="w-full aspect-4/3 max-h-100 object-cover rounded-xl"
-          />
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-2 lg:gap-12">
 
-          <div className="flex md:flex-col w-full h-25 md:max-w-25 md:h-full gap-3">
-            {product.images.map((img) => (
-              <img
-                key={img}
-                src={img}
-                onClick={() => setActiveImage(img)}
-                className={`size-25 aspect-square object-cover rounded-md cursor-pointer border ${
-                  activeImage === img
-                    ? "opacity-100"
-                    : "opacity-50 hover:opacity-100 transition-opacity duration-500 ease-in-out"
-                }`}
-              />
-            ))}
+        {/* =========================
+            GALERÍA
+        ========================== */}
+        <div className="space-y-4">
+          <div className="overflow-hidden rounded-xl">
+            <img
+              src={activeImage}
+              alt={product.title}
+              className="aspect-[4/3] w-full object-cover"
+              onError={(event) => {
+                event.currentTarget.src = "/1.jpg";
+              }}
+            />
           </div>
+
+          {gallery.length > 1 && (
+            <div className="flex gap-3 overflow-x-auto pb-2">
+              {gallery.map((image, index) => (
+                <button
+                  key={`${image}-${index}`}
+                  type="button"
+                  onClick={() => setActiveImage(image)}
+                  className={`
+                    size-20 shrink-0 overflow-hidden rounded-md
+                    border transition-all duration-300
+                    ${
+                      activeImage === image
+                        ? "border-[#E9C886] opacity-100"
+                        : "border-[#2A2A2A] opacity-50 hover:opacity-100"
+                    }
+                  `}
+                  aria-label={`Ver imagen ${index + 1} de ${product.title}`}
+                >
+                  <img
+                    src={image}
+                    alt=""
+                    className="h-full w-full object-cover"
+                    onError={(event) => {
+                      event.currentTarget.src = "/1.jpg";
+                    }}
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        <div className="flex flex-col gap-3 items-start justify-start">
-          <div className="hidden lg:flex items-center gap-3 justify-between w-full">
-            <h1 className="text-3xl text-left text-[#F5F5F5] font-semibold">
-                {product.title}
-            </h1>
-            <p className="text-2xl text-[#E9C886] text-left">
-                {product.price} €
-            </p>
-          </div>
-          
+        {/* =========================
+            INFORMACIÓN
+        ========================== */}
+        <div className="flex flex-col items-start">
+          <span className="text-sm uppercase tracking-[0.15em] text-[#E9C886]">
+            {product.category}
+          </span>
 
-          <p className="text-[#9A9A9A] text-left">
+          <h1 className="mt-3 text-3xl font-semibold text-[#F5F5F5] lg:text-4xl">
+            {product.title}
+          </h1>
+
+          <p className="mt-4 text-2xl text-[#E9C886]">
+            {product.price.toFixed(2)} €
+          </p>
+
+          <div className="mt-8 h-px w-full bg-[#2A2A2A]" />
+
+          <p className="mt-8 text-base leading-7 text-[#9A9A9A]">
             {product.description}
           </p>
 
-          
+          {/* =========================
+              ESTADO
+          ========================== */}
+          <div className="mt-8">
+            {product.onStock ? (
+              <span className="inline-flex items-center gap-2 text-sm text-green-400">
+                <span className="size-2 rounded-full bg-green-400" />
+                Disponible
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-2 text-sm text-neutral-500">
+                <span className="size-2 rounded-full bg-neutral-500" />
+                No disponible actualmente
+              </span>
+            )}
+          </div>
 
-          <button className="px-8 py-3 bg-[#E9C886] hover:bg-[#D9B876] mt-2 cursor-pointer w-full text-black rounded-md">
-            Añadir al carrito
+          {/* =========================
+              COMPRA DESHABILITADA
+          ========================== */}
+          <button
+            type="button"
+            disabled
+            className="
+              mt-8
+              w-full
+              cursor-not-allowed
+              rounded-md
+              bg-[#E9C886]/40
+              px-8
+              py-3
+              text-black/50
+            "
+          >
+            Compra online próximamente
           </button>
+
+          <p className="mt-3 text-center text-xs text-neutral-600">
+            Actualmente ofrecemos información sobre nuestros productos.
+            La compra online estará disponible próximamente.
+          </p>
         </div>
       </div>
 
+      {/* =========================
+          PRODUCTOS RELACIONADOS
+      ========================== */}
       {related.length > 0 && (
-        <div className="max-w-7xl mx-auto px-6 mt-20">
-          <h2 className="text-2xl text-[#CFCFCF] mb-6">
-            Productos relacionados
-          </h2>
+        <div className="mx-auto mt-24 max-w-7xl px-6">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <span className="text-sm uppercase tracking-[0.15em] text-[#E9C886]">
+                Descubre más
+              </span>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {related.map((item) => (
-              <a
+              <h2 className="mt-2 text-2xl font-semibold text-[#F5F5F5]">
+                También te puede interesar
+              </h2>
+            </div>
+
+            <Link
+              to={`/coleccion/${product.category}`}
+              className="hidden text-sm text-[#9A9A9A] transition-colors hover:text-[#E9C886] sm:block"
+            >
+              Ver colección →
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((item: ProductType) => (
+              <Link
                 key={item.id}
-                href={`/product/${item.id}`}
-                className="bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl overflow-hidden hover:scale-[1.02] transition"
+                to={`/producto/${item.slug}`}
+                className="
+                  group
+                  overflow-hidden
+                  rounded-xl
+                  border
+                  border-[#2A2A2A]
+                  bg-[#151515]
+                  transition-all
+                  duration-300
+                  hover:-translate-y-1
+                  hover:border-[#E9C886]/40
+                "
               >
-                <img
-                  src={item.images[0]}
-                  className="h-48 w-full object-cover"
-                />
+                <div className="overflow-hidden">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="
+                      h-52
+                      w-full
+                      object-cover
+                      transition-transform
+                      duration-500
+                      group-hover:scale-105
+                    "
+                    onError={(event) => {
+                      event.currentTarget.src = "/1.jpg";
+                    }}
+                  />
+                </div>
 
                 <div className="p-4">
-                  <h3 className="text-[#CFCFCF]">
+                  <h3 className="text-sm font-medium text-[#F5F5F5]">
                     {item.title}
                   </h3>
-                  <p className="text-[#9A9A9A] text-sm">
-                    {item.price} €
+
+                  <p className="mt-2 text-sm text-[#E9C886]">
+                    {item.price.toFixed(2)} €
                   </p>
+
+                  {!item.onStock && (
+                    <p className="mt-2 text-xs text-neutral-600">
+                      No disponible actualmente
+                    </p>
+                  )}
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
+
+          <Link
+            to={`/coleccion/${product.category}`}
+            className="
+              mt-8
+              block
+              text-center
+              text-sm
+              text-[#9A9A9A]
+              transition-colors
+              hover:text-[#E9C886]
+              sm:hidden
+            "
+          >
+            Ver colección →
+          </Link>
         </div>
       )}
     </section>

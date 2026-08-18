@@ -98,7 +98,7 @@ export const CollectionsSection = () => {
                     </p>
                     <p
                       className="
-                        text-sm text-[#A0A0A0] mt-3 font-sans!
+                        text-sm text-[#F5F5F5] mt-3 font-sans!
 
                         opacity-0 translate-y-4
                         max-h-0 overflow-hidden

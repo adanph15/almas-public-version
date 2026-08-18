@@ -4,6 +4,7 @@ import { SocialProof } from '../Hero/components/SocialProof';
 import { WhyChooseUs } from '../Hero/components/WhyChooseUs';
 import { Hero } from '../Hero/Hero';
 import "../../index.css"
+import ContactSection from '../Category/components/ContactSection';
 
 const Divider = () => (
   <div className="w-full flex justify-center py-16">
@@ -19,6 +20,8 @@ const Home = () => {
       <Divider />
       <WhyChooseUs />
       <SocialProof />
+      <Divider />
+      <ContactSection />
     </div>
   );
 };

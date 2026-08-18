@@ -1,95 +1,343 @@
-const Footer = () => {
+import { Link } from "react-router-dom";
+import {
+  ArrowUpRightIcon,
+  ChevronRightIcon,
+  PhoneIcon,
+  EnvelopeIcon,
+} from "@heroicons/react/24/outline";
 
-  const lists = [
-    {
-      title: 'Legal',
-      links: [
-        'Aviso legal',
-        'Política de privacidad',
-        'Condiciones de transporte',
-      ],
-    },
-    {
-      title: 'Contactar',
-      links: [
-        'C. Luis Suárez Suárez, 95, 35018 Las Palmas de Gran Canaria, Las Palmas',
-        '+34 649 225 377',
-        '+34 928 88 22 21',
-        'hello@example.com',
-        'Trabaja con nosotros',
-      ],
-    },
-    {
-      title: 'Comunidad',
-      links: ['Instagram', 'Catálogo'],
-    },
-  ];
+type FooterLink = {
+  label: string;
+  href?: string;
+  disabled?: boolean;
+  external?: boolean;
+  tooltip?: string;
+};
+
+const navigationLinks: FooterLink[] = [
+  {
+    label: "Inicio",
+    href: "/",
+  },
+  {
+    label: "Pavimentos",
+    href: "/coleccion/pavimentos",
+  },
+  {
+    label: "Rodapiés y perfiles",
+    href: "/coleccion/rodapies-perfiles",
+  },
+  {
+    label: "Paneles decorativos",
+    href: "/coleccion/paneles-decorativos",
+  },
+  {
+    label: "Jardines verticales",
+    href: "/coleccion/jardines-verticales",
+    disabled: true,
+    tooltip: "Colección próximamente disponible",
+  },
+  {
+    label: "Contacto",
+    href: "#contacto",
+  },
+];
+
+const helpLinks: FooterLink[] = [
+  {
+    label: "Preguntas frecuentes",
+    href: "#faq",
+  },
+  {
+    label: "Envíos y devoluciones",
+    disabled: true,
+    tooltip: "Disponible cuando se habilite la tienda online",
+  },
+  {
+    label: "Condiciones de compra",
+    disabled: true,
+    tooltip: "Disponible cuando se habilite la tienda online",
+  },
+  {
+    label: "Política de privacidad",
+    href: "/privacidad",
+  },
+];
+
+const socialLinks: FooterLink[] = [
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/canariasparquets/?hl=es",
+    external: true,
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/canariasparquets/",
+    external: true,
+  },
+];
+
+const FooterLinkItem = ({ link }: { link: FooterLink }) => {
+  if (link.disabled) {
+    return (
+      <li>
+        <span
+          title={link.tooltip}
+          className="
+            group flex items-center justify-between
+            cursor-not-allowed
+            text-sm text-neutral-500
+            transition-colors gap-2
+          "
+        >
+          <span>{link.label}</span>
+
+          <span className="text-[10px] uppercase tracking-wider text-neutral-600">
+            Próximamente
+          </span>
+        </span>
+      </li>
+    );
+  }
+
+  if (link.external) {
+    return (
+      <li>
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="
+            group flex items-center justify-between
+            text-sm text-neutral-300
+            transition-colors duration-300
+            hover:text-[#E9C886]
+          "
+        >
+          <span>{link.label}</span>
+
+          <ArrowUpRightIcon
+            className="
+              size-4
+              opacity-0
+              -translate-x-1
+              transition-all duration-300
+              group-hover:translate-x-0
+              group-hover:opacity-100
+            "
+          />
+        </a>
+      </li>
+    );
+  }
+
+  if (link.href?.startsWith("#")) {
+    return (
+      <li>
+        <a
+          href={link.href}
+          className="
+            group flex items-center justify-between
+            text-sm text-neutral-300
+            transition-colors duration-300
+            hover:text-[#E9C886]
+          "
+        >
+          <span>{link.label}</span>
+
+          <ChevronRightIcon
+            className="
+              size-4
+              opacity-0
+              -translate-x-1
+              transition-all duration-300
+              group-hover:translate-x-0
+              group-hover:opacity-100
+            "
+          />
+        </a>
+      </li>
+    );
+  }
 
   return (
-    <footer className="w-full border-t border-stone-200 bg-stone-50 pt-16 pb-8 text-stone-700 transition-colors duration-300 dark:border-[#2A2A2A] dark:bg-[#1A1A1A] dark:text-neutral-200">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 pb-12 border-b border-stone-200 dark:border-neutral-800">
-          <div className="space-y-4 sm:col-span-2 md:col-span-1">
-            <h3 className="text-xl text-left underline decoration-[#E9C886] font-semibold tracking-tight font-serif text-gray-100">
-              Alma's Steps
-            </h3>
-            <p className="text-sm font-sans! text-left text-gray-300 max-w-xs">
-              Pavimentos, rodapiés, paneles decorativos y jardines verticales
-              para proyectos modernos y exigentes.
+    <li>
+      <Link
+        to={link.href ?? "/"}
+        className="
+          group flex items-center justify-between
+          text-sm text-neutral-300
+          transition-colors duration-300
+          hover:text-[#E9C886]
+        "
+      >
+        <span>{link.label}</span>
+
+        <ChevronRightIcon
+          className="
+            size-4
+            opacity-0
+            -translate-x-1
+            transition-all duration-300
+            group-hover:translate-x-0
+            group-hover:opacity-100
+          "
+        />
+      </Link>
+    </li>
+  );
+};
+
+const Footer = () => {
+  return (
+    <footer
+      className="
+        w-full
+        border-t border-[#2A2A2A]
+        bg-[#0D0D0D]
+        text-neutral-200
+        text-left
+      "
+    >
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div
+          className="
+            grid grid-cols-1
+            gap-12
+            py-16
+            sm:grid-cols-2
+            lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]
+            lg:py-20
+          "
+        >
+          <div className="flex flex-col">
+            <Link
+              to="/"
+              className="group inline-flex w-fit items-center"
+            >
+              <img
+                src="/logo.png"
+                alt="Alma's Steps"
+                className="h-24 w-auto"
+              />
+            </Link>
+
+            <p className="mt-5 max-w-sm text-sm leading-6 text-neutral-400">
+              Pavimentos, rodapiés, perfiles, paneles decorativos y
+              jardines verticales para proyectos modernos y exigentes.
             </p>
           </div>
 
           <div>
-            <h4 className="text-sm text-left font-sans! font-semibold text-[#E9C886] mb-4">
+            <h3
+              className="
+                mb-5
+                text-xs
+                font-semibold
+                uppercase
+                tracking-[0.18em]
+                text-[#E9C886]
+              "
+            >
               Navegación
-            </h4>
-            <ul className="space-y-2 text-left font-sans! text-sm text-gray-300">
-              <li className="hover:text-[#E3BE97] cursor-pointer transition-colors duration-300">Inicio</li>
-              <li className="hover:text-[#E3BE97] cursor-pointer transition-colors duration-300">Pavimentos</li>
-              <li className="hover:text-[#E3BE97] cursor-pointer transition-colors duration-300">Rodapiés y perfiles</li>
-              <li className="hover:text-[#E3BE97] cursor-pointer transition-colors duration-300">Paneles decorativos</li>
-              <li className="hover:text-[#E3BE97] cursor-pointer transition-colors duration-300">Jardines verticales</li>
+            </h3>
+
+            <ul className="space-y-3">
+              {navigationLinks.map((link) => (
+                <FooterLinkItem
+                  key={link.label}
+                  link={link}
+                />
+              ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="text-sm text-left font-sans! font-semibold text-[#E9C886] mb-4">
-              Ayuda
-            </h4>
-            <ul className="space-y-2 text-left font-sans! text-sm text-gray-300">
-              <li className="hover:text-[#E3BE97] cursor-pointer transition-colors duration-300">Preguntas frecuentes</li>
-              <li className="hover:text-[#E3BE97] cursor-pointer transition-colors duration-300">Envíos y devoluciones</li>
-              <li className="hover:text-[#E3BE97] cursor-pointer transition-colors duration-300">Condiciones de compra</li>
-              <li className="hover:text-[#E3BE97] cursor-pointer transition-colors duration-300">Política de privacidad</li>
+            <h3
+              className="
+                mb-5
+                text-xs
+                font-semibold
+                uppercase
+                tracking-[0.18em]
+                text-[#E9C886]
+              "
+            >
+              Información
+            </h3>
+
+            <ul className="space-y-3">
+              {helpLinks.map((link) => (
+                <FooterLinkItem
+                  key={link.label}
+                  link={link}
+                />
+              ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="text-sm text-left font-sans! font-semibold text-[#E9C886] mb-4">
-              Contacto
-            </h4>
-            <ul className="space-y-2 text-left font-sans! text-sm text-gray-300">
-              <li>info@tumarca.com</li>
-              <li>+34 649 22 53 77</li>
-              <li>Atención de lunes a viernes</li>
+            <h3
+              className="
+                mb-5
+                text-xs
+                font-semibold
+                uppercase
+                tracking-[0.18em]
+                text-[#E9C886]
+              "
+            >
+              Síguenos
+            </h3>
+
+            <ul className="space-y-3">
+              {socialLinks.map((link) => (
+                <FooterLinkItem
+                  key={link.label}
+                  link={link}
+                />
+              ))}
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between pt-6 gap-4">
-          <p className="text-xs font-sans! text-left text-gray-300">
-            © {new Date().getFullYear()} Alma's Steps. Todos los derechos
-            reservados.
+        <div
+          className="
+            flex flex-col
+            gap-4
+            border-t border-[#2A2A2A]
+            py-6
+            sm:flex-row
+            sm:items-center
+            sm:justify-between
+          "
+        >
+          <p className="text-xs text-neutral-500">
+            © {new Date().getFullYear()} Alma's Steps. Todos los
+            derechos reservados.
           </p>
-          <div className="flex items-center font-sans! text-left gap-4 text-xs text-gray-300">
-            <span>Instagram</span>
-            <span>LinkedIn</span>
-            <span>Facebook</span>
+
+          <div className="flex items-center gap-5 text-xs text-neutral-500">
+            <Link
+              to="/privacidad"
+              className="transition-colors hover:text-neutral-300"
+            >
+              Privacidad
+            </Link>
+
+            <span className="h-3 w-px bg-[#2A2A2A]" />
+
+            <Link
+              to="/cookies"
+              className="transition-colors hover:text-neutral-300"
+            >
+              Cookies
+            </Link>
           </div>
         </div>
       </div>
     </footer>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;
