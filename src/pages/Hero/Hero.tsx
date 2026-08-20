@@ -74,10 +74,8 @@ export const Hero = () => {
       </span>
     </h1>
 
-    <p className="text-base font-sans! sm:text-lg lg:text-xl text-center text-gray-200">
-      Colecciones de pavimentos, paneles y acabados pensadas para
-      <br />
-      elevar cada espacio con elegancia y carácter.
+    <p className="max-w-5xl text-center text-base font-sans! text-gray-200 text-balance sm:text-lg lg:text-xl">
+      Elegancia, resistencia y diseño en cada detalle. Descubre nuestra colección de suelos y paneles SPC creados para transformar espacios con tecnología avanzada, instalación rápida y estética premium. Perfectos para viviendas, locales comerciales y proyectos de interiorismo moderno.
     </p>
 
     <div className="mt-10 flex gap-10 text-center text-[#9A9A9A] text-xs">

@@ -28,19 +28,25 @@ const ContactSection = () => {
 
           <div className="relative grid lg:grid-cols-2">
             {/* Información */}
-            <div className="p-8 sm:p-10 lg:p-14">
-              <span className="text-sm font-medium uppercase tracking-[0.2em] text-[#E9C886]">
+            <div className="p-8 sm:p-10 lg:p-14 flex flex-col gap-6">
+              <span className="
+                      text-sm
+                      font-semibold
+                      uppercase
+                      tracking-[0.18em]
+                      text-[#E9C886]
+              ">
                 Hablemos
               </span>
 
               <h2
                 id="contacto-title"
-                className="mt-4 max-w-xl text-3xl font-semibold tracking-tight text-[#F5F5F5] sm:text-4xl lg:text-5xl"
+                className=" max-w-xl text-3xl font-semibold tracking-tight text-[#F5F5F5] sm:text-4xl lg:text-5xl"
               >
                 ¿Tienes un proyecto en mente?
               </h2>
 
-              <p className="mt-6 max-w-xl text-base leading-7 text-[#AFAFAF] sm:text-lg">
+              <p className="max-w-xl text-base leading-7 text-[#AFAFAF] sm:text-lg">
                 Estamos aquí para ayudarte a encontrar el pavimento,
                 rodapié, perfil o solución decorativa que mejor se adapte
                 a tu proyecto.
@@ -51,7 +57,7 @@ const ContactSection = () => {
                 personalmente.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 justify-center sm:flex-row">
+              <div className="flex flex-col gap-3 justify-center sm:flex-row">
                 <a
                   href="tel:+34649225377"
                   className="inline-flex items-center justify-center gap-2 rounded-md bg-[#E9C886] px-6 py-3 text-sm font-semibold text-[#0D0D0D] transition-all duration-300 hover:bg-[#F1D49D] hover:shadow-[0_10px_30px_-10px_rgba(233,200,134,0.4)]"
@@ -86,7 +92,13 @@ const ContactSection = () => {
                   </div>
 
                   <div>
-                    <p className="text-sm uppercase font-bold text-[#777]">
+                    <p className="
+                      text-xs
+                      font-semibold
+                      uppercase
+                      tracking-[0.18em]
+                      text-[#E9C886]
+                    ">
                       Teléfono
                     </p>
 
@@ -105,7 +117,13 @@ const ContactSection = () => {
                   </div>
 
                   <div>
-                    <p className="text-sm uppercase font-bold text-[#777]">
+                    <p className="
+                      text-xs
+                      font-semibold
+                      uppercase
+                      tracking-[0.18em]
+                      text-[#E9C886]
+                    ">
                       Email
                     </p>
 
@@ -121,7 +139,13 @@ const ContactSection = () => {
                   </div>
 
                   <div>
-                    <p className="text-sm uppercase font-bold text-[#777]">
+                    <p className="
+                      text-xs
+                      font-semibold
+                      uppercase
+                      tracking-[0.18em]
+                      text-[#E9C886]
+                    ">
                       Ubicación
                     </p>
 
