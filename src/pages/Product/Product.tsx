@@ -1,73 +1,73 @@
 import { Link, useParams } from "react-router-dom";
-import { useState } from "react";
-import type { Product as ProductType } from "@/types/Product";
-import { allProducts } from "@/data/productsData";
+import { useEffect, useState } from "react";
+import ErrorPage from "../ErrorPage/ErrorPage";
+import { useProduct } from "@/hooks/supabase/useProduct";
+import ProductCard from "../Category/components/ProductList/ProductCard/ProductCard";
+import { useRelatedProducts } from "@/hooks/supabase/useRelatedProducts";
 
 const Product = () => {
   const { slug } = useParams<{ slug: string }>();
 
-  const product = allProducts.find(
-    (item: ProductType) => item.slug === slug
+  const { product, loading, error } = useProduct(slug ?? "");
+  const {
+    products: related,
+    loading: relatedLoading,
+  } = useRelatedProducts(
+    product?.categoryId,
+    slug
   );
+  const gallery: string[] =
+    product?.images && product.images.length > 0
+      ? product.images
+      : product?.image
+        ? [product.image]
+        : [];
+
+  const [activeImage, setActiveImage] = useState<string>("");
+
+  useEffect(() => {
+    if (gallery.length > 0) {
+      setActiveImage(gallery[0]);
+    }
+  }, [product]);
+
+  if (!slug) {
+    return <ErrorPage />;
+  }
+
+  if (loading && relatedLoading) {
+    return <p>Cargando...</p>;
+  }
+
+  if (error) {
+    return <ErrorPage />;
+  }
 
   if (!product) {
     return (
-      <section className="flex min-h-[60vh] items-center justify-center bg-[#0D0D0D] px-6">
-        <div className="text-center">
-          <h1 className="text-3xl font-semibold text-[#F5F5F5]">
-            Producto no encontrado
-          </h1>
+      <section>
+        <h1>Producto no encontrado</h1>
 
-          <p className="mt-3 text-[#9A9A9A]">
-            El producto que buscas no existe o ya no está disponible.
-          </p>
-
-          <Link
-            to="/"
-            className="mt-6 inline-block text-[#E9C886] hover:underline"
-          >
-            Volver al inicio
-          </Link>
-        </div>
+        <Link to="/">
+          Volver al inicio
+        </Link>
       </section>
     );
   }
-
-  /*
-   * Construimos siempre un array.
-   *
-   * Si existe images y tiene elementos:
-   *   usamos images
-   *
-   * Si no:
-   *   usamos image como única imagen.
-   */
-  const gallery: string[] =
-    product.images && product.images.length > 0
-      ? product.images
-      : [product.image];
-
-  const [activeImage, setActiveImage] = useState<string>(gallery[0]);
-
-  const related = allProducts.filter(
-    (item: ProductType) =>
-      item.category === product.category &&
-      item.id !== product.id
-  );
-
+  
   return (
-    <section className="w-full bg-[#0D0D0D] py-10 lg:py-20">
+    <section className="w-full py-10 lg:py-20">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-2 lg:gap-12">
 
         {/* =========================
             GALERÍA
         ========================== */}
         <div className="space-y-4">
-          <div className="overflow-hidden rounded-xl">
+          <div className="overflow-hidden rounded-lg border border-[#2A2A2A] bg-[#171717] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.8)]">
             <img
               src={activeImage}
-              alt={product.title}
-              className="aspect-[4/3] w-full object-cover"
+              alt={product.name}
+              className="aspect-4/3 w-full object-cover"
               onError={(event) => {
                 event.currentTarget.src = "/1.jpg";
               }}
@@ -90,7 +90,7 @@ const Product = () => {
                         : "border-[#2A2A2A] opacity-50 hover:opacity-100"
                     }
                   `}
-                  aria-label={`Ver imagen ${index + 1} de ${product.title}`}
+                  aria-label={`Ver imagen ${index + 1} de ${product.name}`}
                 >
                   <img
                     src={image}
@@ -109,163 +109,85 @@ const Product = () => {
         {/* =========================
             INFORMACIÓN
         ========================== */}
-        <div className="flex flex-col items-start">
-          <span className="text-sm uppercase tracking-[0.15em] text-[#E9C886]">
-            {product.category}
-          </span>
+        <div className="flex flex-col items-start justify-between rounded-lg border border-[#2A2A2A] bg-[#171717] p-6 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.8)] sm:p-8">
+          <div className="flex flex-col gap-4 w-full">
+            <div className="text-left">
+              {/* <span className="text-sm font-medium uppercase tracking-[0.15em] text-[#E9C886]">
+                {product.category}
+              </span> */}
 
-          <h1 className="mt-3 text-3xl font-semibold text-[#F5F5F5] lg:text-4xl">
-            {product.title}
-          </h1>
+              <h3 className="mt-3 font-sans! text-3xl font-medium text-[#F5F5F5] lg:text-4xl">
+                {product.name}
+              </h3>
+            </div>
 
-          <p className="mt-4 text-2xl text-[#E9C886]">
-            {product.price.toFixed(2)} €
-          </p>
-
-          <div className="mt-8 h-px w-full bg-[#2A2A2A]" />
-
-          <p className="mt-8 text-base leading-7 text-[#9A9A9A]">
-            {product.description}
-          </p>
-
-          {/* =========================
-              ESTADO
-          ========================== */}
-          <div className="mt-8">
-            {product.onStock ? (
-              <span className="inline-flex items-center gap-2 text-sm text-green-400">
-                <span className="size-2 rounded-full bg-green-400" />
-                Disponible
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-2 text-sm text-neutral-500">
-                <span className="size-2 rounded-full bg-neutral-500" />
-                No disponible actualmente
-              </span>
-            )}
+            <div className="flex justify-between items-center gap-2 w-full">
+              {product.stock ? (
+                <span className="inline-flex items-center gap-2 text-sm text-green-400">
+                  <span className="size-2 rounded-full bg-green-400" />
+                  Disponible
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-2 text-sm text-neutral-500">
+                  <span className="size-2 rounded-full bg-neutral-500" />
+                  No disponible actualmente
+                </span>
+              )}
+              <p className="mt-4 text-2xl font-medium text-[#E9C886]">
+                {product.price.toFixed(2)} €
+              </p>
+            </div>
+            <div className="h-px w-full bg-[#2A2A2A]" />
+            <p className=" text-base text-left leading-7 text-[#A8A8A8]">
+              {product.description}
+            </p>
           </div>
+          <div className="flex flex-col gap-2">
+            <button
+              type="button"
+              disabled
+              className="
+                w-full
+                cursor-not-allowed
+                rounded-lg
+                border border-[#E9C886]/20
+                bg-[#E9C886]/40
+                px-8
+                py-3
+                text-black/50
+              "
+            >
+              Compra online próximamente
+            </button>
 
-          {/* =========================
-              COMPRA DESHABILITADA
-          ========================== */}
-          <button
-            type="button"
-            disabled
-            className="
-              mt-8
-              w-full
-              cursor-not-allowed
-              rounded-md
-              bg-[#E9C886]/40
-              px-8
-              py-3
-              text-black/50
-            "
-          >
-            Compra online próximamente
-          </button>
-
-          <p className="mt-3 text-center text-xs text-neutral-600">
-            Actualmente ofrecemos información sobre nuestros productos.
-            La compra online estará disponible próximamente.
-          </p>
+            <p className="mt-3 text-center text-xs text-neutral-600">
+              Actualmente ofrecemos información sobre nuestros productos.
+              La compra online estará disponible próximamente.
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* =========================
-          PRODUCTOS RELACIONADOS
-      ========================== */}
-      {related.length > 0 && (
+      {!relatedLoading && related.length > 0 && (
         <div className="mx-auto mt-24 max-w-7xl px-6">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <span className="text-sm uppercase tracking-[0.15em] text-[#E9C886]">
-                Descubre más
-              </span>
+          <div className="flex flex-col items-center justify-center gap-1">
+            <span className="text-sm font-medium uppercase tracking-[0.15em] text-[#E9C886]">
+              Descubre más
+            </span>
 
-              <h2 className="mt-2 text-2xl font-semibold text-[#F5F5F5]">
-                También te puede interesar
-              </h2>
-            </div>
-
-            <Link
-              to={`/coleccion/${product.category}`}
-              className="hidden text-sm text-[#9A9A9A] transition-colors hover:text-[#E9C886] sm:block"
-            >
-              Ver colección →
-            </Link>
+            <h2 className="mt-2 text-2xl font-medium text-[#F5F5F5]">
+              También te puede interesar
+            </h2>
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {related.map((item: ProductType) => (
-              <Link
+            {related.slice(0, 4).map((item) => (
+              <ProductCard
                 key={item.id}
-                to={`/producto/${item.slug}`}
-                className="
-                  group
-                  overflow-hidden
-                  rounded-xl
-                  border
-                  border-[#2A2A2A]
-                  bg-[#151515]
-                  transition-all
-                  duration-300
-                  hover:-translate-y-1
-                  hover:border-[#E9C886]/40
-                "
-              >
-                <div className="overflow-hidden">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="
-                      h-52
-                      w-full
-                      object-cover
-                      transition-transform
-                      duration-500
-                      group-hover:scale-105
-                    "
-                    onError={(event) => {
-                      event.currentTarget.src = "/1.jpg";
-                    }}
-                  />
-                </div>
-
-                <div className="p-4">
-                  <h3 className="text-sm font-medium text-[#F5F5F5]">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-2 text-sm text-[#E9C886]">
-                    {item.price.toFixed(2)} €
-                  </p>
-
-                  {!item.onStock && (
-                    <p className="mt-2 text-xs text-neutral-600">
-                      No disponible actualmente
-                    </p>
-                  )}
-                </div>
-              </Link>
+                product={item}
+              />
             ))}
           </div>
-
-          <Link
-            to={`/coleccion/${product.category}`}
-            className="
-              mt-8
-              block
-              text-center
-              text-sm
-              text-[#9A9A9A]
-              transition-colors
-              hover:text-[#E9C886]
-              sm:hidden
-            "
-          >
-            Ver colección →
-          </Link>
         </div>
       )}
     </section>

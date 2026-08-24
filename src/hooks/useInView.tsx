@@ -9,7 +9,7 @@ export const useInView = () => {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          observer.disconnect(); // 👈 solo una vez
+          observer.disconnect();
         }
       },
       { threshold: 0.3 }

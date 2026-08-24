@@ -25,7 +25,7 @@ export const SocialProof = () => {
   const years = useCountUp(10, 2000, 0, isVisible);
 
   return (
-    <section ref={ref} className="w-full bg-[#0D0D0D]">
+    <section ref={ref} className="w-full">
       <div className="max-w-7xl mx-auto px-6">
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-16 text-center">

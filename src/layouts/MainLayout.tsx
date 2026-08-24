@@ -1,10 +1,20 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { ProductProvider, useProducts } from "@/context/ProductContext";
-import { Outlet, useLocation } from "react-router-dom";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { Outlet, useLocation, useNavigation } from "react-router-dom";
+import { useLayoutEffect } from "react";
+import type { CSSProperties } from "react";
 
-const PageLoader = () => (
+const layoutBackgroundStyle = {
+  "--gap": "5em",
+  "--line": "1px",
+  "--color": "rgba(233, 200, 134, 0.1)",
+  backgroundColor: "#0D0D0D",
+  backgroundImage:
+    "linear-gradient(-90deg, transparent calc(var(--gap) - var(--line)), var(--color) calc(var(--gap) - var(--line) + 1px), var(--color) var(--gap)), linear-gradient(0deg, transparent calc(var(--gap) - var(--line)), var(--color) calc(var(--gap) - var(--line) + 1px), var(--color) var(--gap))",
+  backgroundSize: "var(--gap) var(--gap)",
+} as CSSProperties;
+
+export const PageLoader = () => (
   <div
     className="fixed inset-0 z-100 flex min-h-screen items-center justify-center bg-[#0D0D0D]"
     role="status"
@@ -19,54 +29,20 @@ const PageLoader = () => (
   </div>
 );
 
-const MainContent = () => {
+const MainLayout = () => {
   const { pathname } = useLocation();
-  const { loading: productsLoading } = useProducts();
-  const [pageLoading, setPageLoading] = useState(true);
+  const navigation = useNavigation();
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
-    setPageLoading(true);
   }, [pathname]);
-
-  useEffect(() => {
-    if (productsLoading) {
-      return;
-    }
-
-    let cancelled = false;
-    const images = Array.from(document.images);
-
-    const imagesLoaded = Promise.all(
-      images.map((image) => {
-        if (image.complete) {
-          return image.decode().catch(() => undefined);
-        }
-
-        return new Promise<void>((resolve) => {
-          image.addEventListener("load", () => resolve(), { once: true });
-          image.addEventListener("error", () => resolve(), { once: true });
-        });
-      }),
-    );
-
-    imagesLoaded.then(() => {
-      if (!cancelled) {
-        setPageLoading(false);
-      }
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [pathname, productsLoading]);
 
   return (
     <>
-      {pageLoading && <PageLoader />}
-      <div className="min-h-screen bg-white text-stone-900 transition-colors duration-300 dark:bg-[#0D0D0D] dark:text-stone-100">
+      {navigation.state === "loading" && <PageLoader />}
+      <div className="min-h-screen w-full overflow-x-hidden text-stone-100" style={layoutBackgroundStyle}>
         <Header />
-        <main>
+        <main className="page-enter">
           <Outlet />
         </main>
         <Footer />
@@ -74,11 +50,5 @@ const MainContent = () => {
     </>
   );
 };
-
-const MainLayout = () => (
-  <ProductProvider>
-    <MainContent />
-  </ProductProvider>
-);
 
 export default MainLayout;

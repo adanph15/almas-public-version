@@ -7,13 +7,7 @@ import {
 
 const ContactSection = () => {
   return (
-    <section
-      id="contacto"
-      aria-labelledby="contacto-title"
-      className="w-full px-6 py-24 lg:px-8 lg:py-32"
-    >
-      <div className="mx-auto max-w-6xl">
-        <motion.div
+    <motion.section
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -21,14 +15,20 @@ const ContactSection = () => {
             duration: 0.7,
             ease: "easeOut",
           }}
-          className="relative overflow-hidden rounded-2xl border border-[#2A2A2A] bg-[#151515]"
+      id="contacto"
+      aria-labelledby="contacto-title"
+      className="relative w-full overflow-hidden px-6 lg:px-8 flex items-center justify-center"
+    >
+      <div className="relative mx-auto w-full max-w-6xl min-w-0">
+        <div
+          className="relative w-full min-w-0 overflow-hidden rounded-2xl border border-[#2A2A2A] bg-[#151515]"
         >
           {/* Decoración */}
           <div className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-[#E9C886]/10 blur-3xl" />
 
-          <div className="relative grid lg:grid-cols-2">
+          <div className="relative grid min-w-0 lg:grid-cols-2">
             {/* Información */}
-            <div className="p-8 sm:p-10 lg:p-14 flex flex-col gap-6">
+            <div className="min-w-0 p-8 sm:p-10 lg:p-14 flex flex-col gap-6 justify-center items-center">
               <span className="
                       text-sm
                       font-semibold
@@ -77,7 +77,7 @@ const ContactSection = () => {
             </div>
 
             {/* Datos de contacto */}
-            <div className="border-t border-[#2A2A2A] text-left bg-[#111111] p-8 sm:p-10 lg:border-l lg:border-t-0 lg:p-14">
+            <div className="min-w-0 border-t border-[#2A2A2A] text-left bg-[#111111] p-8 sm:p-10 lg:border-l lg:border-t-0 lg:p-14">
               <h3 className="text-lg font-semibold text-[#F5F5F5]">
                 Información de contacto
               </h3>
@@ -149,7 +149,7 @@ const ContactSection = () => {
                       Ubicación
                     </p>
 
-                    <p className="mt-1 text-base text-[#F5F5F5]">
+                    <p className="mt-1 wrap-break-word text-base text-[#F5F5F5]">
                       Polígono Industrial, Calle Albert Einstein, Ctra. de los Tarahales, 42, 35013 Las Palmas de Gran Canaria, Las Palmas
                     </p>
                   </div>
@@ -164,9 +164,9 @@ const ContactSection = () => {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 

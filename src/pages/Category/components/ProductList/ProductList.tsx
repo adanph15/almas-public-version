@@ -8,7 +8,7 @@ type ProductListProps = {
 
 const ProductList = ({ products }: ProductListProps) => {
   return (
-    <section className="product-list">
+    <section className="product-list ">
       <div className="product-list-container">
         {products.map((product, index) => (
           <ProductCard key={index} product={product} />

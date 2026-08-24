@@ -16,11 +16,11 @@ const ProductCard = ({ product }: ProductCardProps) => {
       >
         <div className="product-card-image-wrapper">
           <img
-            src={product.image ?? "/1.jpg"}
+            src={product.image ?? "/2.jpg"}
             alt={product.title}
             className="product-card-image"
             onError={(event) => {
-              event.currentTarget.src = "/1.jpg";
+              event.currentTarget.src = "/2.jpg";
             }}
           />
 

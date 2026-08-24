@@ -4,7 +4,7 @@ import { SocialProof } from '../Hero/components/SocialProof';
 import { WhyChooseUs } from '../Hero/components/WhyChooseUs';
 import { Hero } from '../Hero/Hero';
 import "../../index.css"
-import ContactSection from '../Category/components/ContactSection';
+import ContactSection from '../Hero/components/ContactSection';
 
 const Divider = () => (
   <div className="w-full flex justify-center py-16">
@@ -13,6 +13,7 @@ const Divider = () => (
 );
 
 const Home = () => {
+  
   return (
     <div className="w-full flex flex-col gap-15 pb-20">
       <Hero />

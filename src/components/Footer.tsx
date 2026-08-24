@@ -2,8 +2,6 @@ import { Link } from "react-router-dom";
 import {
   ArrowUpRightIcon,
   ChevronRightIcon,
-  PhoneIcon,
-  EnvelopeIcon,
 } from "@heroicons/react/24/outline";
 
 type FooterLink = {
@@ -46,6 +44,7 @@ const navigationLinks: FooterLink[] = [
 const helpLinks: FooterLink[] = [
   {
     label: "Preguntas frecuentes",
+    disabled: true,
     href: "#faq",
   },
   {
@@ -60,6 +59,7 @@ const helpLinks: FooterLink[] = [
   },
   {
     label: "Política de privacidad",
+    disabled: true,
     href: "/privacidad",
   },
 ];
@@ -303,37 +303,18 @@ const Footer = () => {
 
         <div
           className="
-            flex flex-col
+            flex
             gap-4
             border-t border-[#2A2A2A]
             py-6
-            sm:flex-row
-            sm:items-center
-            sm:justify-between
+            items-center
+            justify-center
           "
         >
           <p className="text-xs text-neutral-500">
             © {new Date().getFullYear()} Alma's Steps. Todos los
             derechos reservados.
           </p>
-
-          <div className="flex items-center gap-5 text-xs text-neutral-500">
-            <Link
-              to="/privacidad"
-              className="transition-colors hover:text-neutral-300"
-            >
-              Privacidad
-            </Link>
-
-            <span className="h-3 w-px bg-[#2A2A2A]" />
-
-            <Link
-              to="/cookies"
-              className="transition-colors hover:text-neutral-300"
-            >
-              Cookies
-            </Link>
-          </div>
         </div>
       </div>
     </footer>
