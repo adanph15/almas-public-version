@@ -12,21 +12,21 @@ const ProductCard = ({ product }: ProductCardProps) => {
       <Link
         to={`/producto/${product.slug}`}
         className="block"
-        aria-label={`Ver ${product.title}`}
+        aria-label={`Ver ${product.name}`}
       >
         <div className="product-card-image-wrapper">
           <img
-            src={product.image ?? "/2.jpg"}
-            alt={product.title}
+            src={product.images?.[0] ?? "/9.jpg"}
+            alt={product.name}
             className="product-card-image"
             onError={(event) => {
-              event.currentTarget.src = "/2.jpg";
+              event.currentTarget.src = "/9.jpg";
             }}
           />
 
           <div className="product-card-overlay" />
 
-          {!product.onStock && (
+          {!product.stock && (
             <div className="product-card-stock">
               No disponible
             </div>
@@ -35,7 +35,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
         <div className="product-card-content">
           <h3 className="product-card-title">
-            {product.title}
+            {product.name}
           </h3>
 
           <p className="product-card-description">

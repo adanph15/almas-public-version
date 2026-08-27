@@ -2,30 +2,8 @@ import ErrorPage from "../ErrorPage/ErrorPage";
 import { useParams } from "react-router-dom";
 import ProductList from "./components/ProductList/ProductList";
 import { useCategoryWithProducts } from "@/hooks/supabase/useCategoryWithProducts";
-
-const CategorySkeleton = () => (
-  <main className="animate-pulse">
-    <section className="flex min-h-105 w-full flex-col items-center justify-end gap-4 bg-[#171717] px-6 py-16">
-      <div className="h-12 w-72 rounded bg-white/10" />
-      <div className="h-5 w-full max-w-2xl rounded bg-white/10" />
-    </section>
-
-    <section className="w-full py-10">
-      <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6 px-6 sm:grid-cols-2 md:grid-cols-3 lg:max-w-7xl lg:grid-cols-4">
-        {Array.from({ length: 8 }, (_, index) => (
-          <div key={index} className="overflow-hidden rounded-xl border border-white/5 bg-[#111111]">
-            <div className="aspect-square bg-white/10" />
-            <div className="flex flex-col gap-3 p-4">
-              <div className="h-6 w-3/4 rounded bg-white/10" />
-              <div className="h-10 rounded bg-white/10" />
-              <div className="h-6 w-1/3 rounded bg-white/10" />
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  </main>
-);
+import { useImagesLoaded } from "@/hooks/useImagesLoaded";
+import { PageLoader } from "@/layouts/MainLayout";
 
 export const CategoryPage = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -35,8 +13,13 @@ export const CategoryPage = () => {
   }
 
   const { category, loading, error } = useCategoryWithProducts(slug);
+  const imageSources = category
+    ? [category.image, ...category.products.map((product) => product.image ?? "/2.jpg"),]
+    : [];
+    
+  const imagesLoaded = useImagesLoaded(imageSources, !loading && !!category);
 
-  if (loading) return <CategorySkeleton />;
+  if (loading || !imagesLoaded) return <PageLoader />;
 
   if (error) return <ErrorPage />
 

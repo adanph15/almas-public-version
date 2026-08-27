@@ -27,9 +27,28 @@ export function useProduct(slug: string) {
       if (error) {
         setError(error);
         setProduct(null);
-      } else {
-        setProduct(data);
+        setLoading(false);
+        return;
       }
+
+      if (!data) {
+        setProduct(null);
+        setLoading(false);
+        return;
+      }
+
+      const images = (data.images ?? []).map((path: string) => {
+        const { data: publicUrlData } = supabase.storage
+          .from("Alma'sImages")
+          .getPublicUrl(path);
+
+        return publicUrlData.publicUrl;
+      });
+
+      setProduct({
+        ...data,
+        images,
+      });
 
       setLoading(false);
     }

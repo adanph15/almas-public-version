@@ -9,7 +9,7 @@
 }
 
 .product-card-image {
-  @apply w-full h-full bg-[#1a1a1a] object-cover transition-transform duration-500 group-hover:scale-105;
+  @apply w-full h-full bg-[#1a1a1a] object-cover object-bottom transition-transform duration-500 group-hover:scale-105;
 }
 
 .product-card-image-placeholder {

@@ -6,6 +6,7 @@ import type { Product } from "@/types/Product";
 export interface CategoryWithProducts extends Category {
   products: Product[];
 }
+
 export function useCategoryWithProducts(slug: string) {
   const [category, setCategory] =
     useState<CategoryWithProducts | null>(null);
@@ -38,9 +39,30 @@ export function useCategoryWithProducts(slug: string) {
       if (error) {
         setError(error);
         setCategory(null);
-      } else {
-        setCategory(data as CategoryWithProducts | null);
+        setLoading(false);
+        return;
       }
+
+      if (!data) {
+        setCategory(null);
+        setLoading(false);
+        return;
+      }
+
+      const products = data.products.map((product: Product) => ({
+        ...product,
+        images: (product.images ?? []).map((path: string) => {
+          return supabase.storage
+            .from("Alma'sImages")
+            .getPublicUrl(path)
+            .data.publicUrl;
+        }),
+      }));
+
+      setCategory({
+        ...data,
+        products,
+      } as CategoryWithProducts);
 
       setLoading(false);
     }

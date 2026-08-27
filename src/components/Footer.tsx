@@ -37,7 +37,7 @@ const navigationLinks: FooterLink[] = [
   },
   {
     label: "Contacto",
-    href: "#contacto",
+    href: "/#contacto",
   },
 ];
 

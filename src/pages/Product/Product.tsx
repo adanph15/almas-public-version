@@ -4,30 +4,40 @@ import ErrorPage from "../ErrorPage/ErrorPage";
 import { useProduct } from "@/hooks/supabase/useProduct";
 import ProductCard from "../Category/components/ProductList/ProductCard/ProductCard";
 import { useRelatedProducts } from "@/hooks/supabase/useRelatedProducts";
+import { useImagesLoaded } from "@/hooks/useImagesLoaded";
+import { PageLoader } from "@/layouts/MainLayout";
 
 const Product = () => {
   const { slug } = useParams<{ slug: string }>();
 
   const { product, loading, error } = useProduct(slug ?? "");
+
   const {
     products: related,
     loading: relatedLoading,
-  } = useRelatedProducts(
-    product?.categoryId,
-    slug
+  } = useRelatedProducts(product?.categoryId, slug);
+
+  const gallery: string[] = product?.images ?? [];
+
+  const imageSources = [
+    ...gallery,
+    ...related
+      .slice(0, 4)
+      .flatMap((item) => item.images?.[0] ?? []),
+  ];
+
+  const imagesLoaded = useImagesLoaded(
+    imageSources,
+    !loading && !relatedLoading && !!product,
   );
-  const gallery: string[] =
-    product?.images && product.images.length > 0
-      ? product.images
-      : product?.image
-        ? [product.image]
-        : [];
 
   const [activeImage, setActiveImage] = useState<string>("");
 
   useEffect(() => {
     if (gallery.length > 0) {
       setActiveImage(gallery[0]);
+    } else {
+      setActiveImage("");
     }
   }, [product]);
 
@@ -35,8 +45,8 @@ const Product = () => {
     return <ErrorPage />;
   }
 
-  if (loading && relatedLoading) {
-    return <p>Cargando...</p>;
+  if (loading || relatedLoading || !imagesLoaded) {
+    return <PageLoader />;
   }
 
   if (error) {
@@ -54,24 +64,29 @@ const Product = () => {
       </section>
     );
   }
-  
+
   return (
     <section className="w-full py-10 lg:py-20">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-2 lg:gap-12">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-2 lg:gap-12 ">
 
         {/* =========================
             GALERÍA
         ========================== */}
         <div className="space-y-4">
-          <div className="overflow-hidden rounded-lg border border-[#2A2A2A] bg-[#171717] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.8)]">
-            <img
-              src={activeImage}
-              alt={product.name}
-              className="aspect-4/3 w-full object-cover"
-              onError={(event) => {
-                event.currentTarget.src = "/1.jpg";
-              }}
-            />
+          <div className="overflow-hidden h-full rounded-lg border border-[#2A2A2A] bg-[#171717] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.8)]">
+            {activeImage ? (
+              <img
+                src={activeImage}
+                alt={product.name}
+                className="aspect-4/3 w-full h-full object-cover object-bottom"
+              />
+            ) : (
+              <img
+                src="/2.jpg"
+                alt={product.name}
+                className="aspect-4/3 w-full object-cover"
+              />
+            )}
           </div>
 
           {gallery.length > 1 && (
@@ -96,9 +111,7 @@ const Product = () => {
                     src={image}
                     alt=""
                     className="h-full w-full object-cover"
-                    onError={(event) => {
-                      event.currentTarget.src = "/1.jpg";
-                    }}
+
                   />
                 </button>
               ))}
@@ -110,18 +123,14 @@ const Product = () => {
             INFORMACIÓN
         ========================== */}
         <div className="flex flex-col items-start justify-between rounded-lg border border-[#2A2A2A] bg-[#171717] p-6 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.8)] sm:p-8">
-          <div className="flex flex-col gap-4 w-full">
+          <div className="flex w-full flex-col gap-4">
             <div className="text-left">
-              {/* <span className="text-sm font-medium uppercase tracking-[0.15em] text-[#E9C886]">
-                {product.category}
-              </span> */}
-
               <h3 className="mt-3 font-sans! text-3xl font-medium text-[#F5F5F5] lg:text-4xl">
                 {product.name}
               </h3>
             </div>
 
-            <div className="flex justify-between items-center gap-2 w-full">
+            <div className="flex w-full items-center justify-between gap-2">
               {product.stock ? (
                 <span className="inline-flex items-center gap-2 text-sm text-green-400">
                   <span className="size-2 rounded-full bg-green-400" />
@@ -133,15 +142,20 @@ const Product = () => {
                   No disponible actualmente
                 </span>
               )}
-              <p className="mt-4 text-2xl font-medium text-[#E9C886]">
+
+              <p className="my-4 text-2xl font-medium text-[#E9C886]">
                 {product.price.toFixed(2)} €
               </p>
             </div>
+
             <div className="h-px w-full bg-[#2A2A2A]" />
-            <p className=" text-base text-left leading-7 text-[#A8A8A8]">
+
+            <p className="text-left text-sm leading-7 text-[#A8A8A8]">
               {product.description}
             </p>
+            <div className="h-px w-full bg-[#2A2A2A] mb-4" />
           </div>
+
           <div className="flex flex-col gap-2">
             <button
               type="button"
@@ -168,6 +182,9 @@ const Product = () => {
         </div>
       </div>
 
+      {/* =========================
+          PRODUCTOS RELACIONADOS
+      ========================== */}
       {!relatedLoading && related.length > 0 && (
         <div className="mx-auto mt-24 max-w-7xl px-6">
           <div className="flex flex-col items-center justify-center gap-1">

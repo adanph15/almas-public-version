@@ -37,7 +37,17 @@ export function useRelatedProducts(
         setError(error);
         setProducts([]);
       } else {
-        setProducts(data ?? []);
+        const productsWithImages = (data ?? []).map((product: Product) => ({
+          ...product,
+          images: (product.images ?? []).map((path: string) => {
+            return supabase.storage
+              .from("Alma'sImages")
+              .getPublicUrl(path)
+              .data.publicUrl;
+          }),
+        }));
+
+        setProducts(productsWithImages);
       }
 
       setLoading(false);

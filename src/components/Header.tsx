@@ -171,7 +171,7 @@ const Header = () => {
 
           <div className="mt-10 border-t border-[#2A2A2A] pt-6">
             <Link
-              to="/contacto"
+              to="/#contacto"
               onClick={() => setMobileMenuOpen(false)}
               className="mt-5 block rounded-md bg-[#E9C886] px-4 py-3 text-center text-sm font-semibold text-[#0D0D0D]"
             >
