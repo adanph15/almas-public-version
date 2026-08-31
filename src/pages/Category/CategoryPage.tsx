@@ -26,27 +26,33 @@ export const CategoryPage = () => {
   if (category === null) return <ErrorPage />
 
   return (
-    <main>
-      <section
-        className="relative flex min-h-105 w-full flex-col items-center justify-end overflow-hidden border-b border-[#2A2A2A] bg-cover bg-center bg-no-repeat px-6 py-16"
-        style={{
-          backgroundImage: `url("${category.image}")`,
-        }}
-      >
-        <div className="absolute inset-0 bg-black/50" />
+    <main className="bg-[#0D0D0D]">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#0D0D0D]">
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-75 "
+          style={{
+            backgroundImage: `url("${category.image}")`,
+          }}
+        />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(233,200,134,0.17),transparent_28%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,10,10,0.92)_0%,rgba(10,10,10,0.7)_42%,rgba(10,10,10,0.86)_100%)]" />
 
-        <div className="relative z-10 flex flex-col items-center justify-end gap-3 text-center">
-          <h1 className="text-4xl font-semibold text-[#F5F5F5] underline decoration-1 decoration-[#E9C886] lg:text-5xl">
-            {category.name}
-          </h1>
-
-          <p className="max-w-2xl text-base text-[#CFCFCF] bg-black/35 p-2 rounded-xl">
-            {category.description}
-          </p>
+        <div className="relative flex items-center justify-center mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:py-28">
+          <div className="max-w-3xl flex flex-col gap-4">
+            <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.28em] text-[#E9C886]">
+              Colección
+            </p>
+            <h1 className="text-4xl font-semibold tracking-[-0.06em] text-[#F5F5F5] sm:text-5xl lg:text-6xl">
+              {category.name}
+            </h1>
+            <p className="mt-10 max-w-2xl text-base leading-7 text-[#D8D8D8] sm:text-lg">
+              {category.description}
+            </p>
+          </div>
         </div>
       </section>
 
-      <ProductList  products={category.products}/>
+      <ProductList products={category.products} />
     </main>
   );
 };

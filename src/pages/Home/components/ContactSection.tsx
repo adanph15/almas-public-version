@@ -8,16 +8,16 @@ import {
 const ContactSection = () => {
   return (
     <motion.section
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{
-            duration: 0.7,
-            ease: "easeOut",
-          }}
+          // initial={{ opacity: 0, y: 40 }}
+          // whileInView={{ opacity: 1, y: 0 }}
+          // viewport={{ once: true, amount: 0.2 }}
+          // transition={{
+          //   duration: 0.7,
+          //   ease: "easeOut",
+          // }}
       id="contacto"
       aria-labelledby="contacto-title"
-      className="relative w-full overflow-hidden px-6 lg:px-8 flex items-center justify-center"
+      className="relative w-full px-6 lg:px-8 flex items-center justify-center"
     >
       <div className="relative mx-auto w-full max-w-6xl min-w-0">
         <div

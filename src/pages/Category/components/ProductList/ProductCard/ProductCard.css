@@ -1,55 +1,55 @@
 @import "tailwindcss";
 
 .product-card {
-  @apply bg-[#111111] rounded-xl overflow-hidden backdrop-blur-md shadow-[0_25px_25px_rgba(0,0,0,0.2)] border border-[#1f1f1f] transition-all duration-300 cursor-pointer hover:border-[#E3BE97];
+  @apply group relative overflow-hidden rounded-[28px] border border-white/10 bg-[#121212]/90 shadow-[0_18px_60px_rgba(0,0,0,0.22)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#E9C886]/40 hover:shadow-[0_28px_80px_rgba(0,0,0,0.35)];
 }
 
 .product-card-image-wrapper {
-  @apply relative w-full aspect-square overflow-hidden;
+  @apply relative aspect-[4/5] w-full overflow-hidden rounded-t-[28px];
 }
 
 .product-card-image {
-  @apply w-full h-full bg-[#1a1a1a] object-cover object-bottom transition-transform duration-500 group-hover:scale-105;
+  @apply h-full w-full bg-[#161616] object-cover object-center transition-transform duration-500 group-hover:scale-105;
 }
 
 .product-card-image-placeholder {
-  @apply flex z-10 items-center justify-center bg-[#1a1a1a] text-[#E3BE97] text-sm opacity-70;
+  @apply z-10 flex items-center justify-center bg-[#1a1a1a] text-sm text-[#E9C886] opacity-70;
 }
 
 .product-card-stock {
-  @apply absolute top-2 right-2 bg-[#111111] text-white font-sans! text-xs font-semibold px-2.5 py-1.5 rounded-full backdrop-blur-md shadow-md;
+  @apply absolute right-3 top-3 rounded-full border border-white/10 bg-[#0D0D0D]/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#F3F3F3] shadow-lg backdrop-blur-sm;
 }
 
 .product-card-overlay {
-  @apply absolute inset-0 bg-black/20 transition group-hover:bg-black/10;
+  @apply absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.04)_0%,rgba(0,0,0,0.42)_100%)] transition group-hover:bg-[linear-gradient(180deg,rgba(0,0,0,0.08)_0%,rgba(0,0,0,0.38)_100%)];
 }
 
 .product-card-content {
-  @apply p-4 flex flex-col gap-2;
+  @apply flex flex-col gap-3 p-5;
 }
 
 .product-card-title {
-  @apply text-white text-lg font-semibold line-clamp-2 text-left;
+  @apply text-left text-lg font-semibold tracking-[-0.04em] text-[#F5F5F5] line-clamp-2;
 }
 
 .product-card-description {
-  @apply text-gray-400 text-sm line-clamp-2 text-left;
+  @apply text-left text-sm leading-6 text-[#B8B8B8] line-clamp-2;
 }
 
 .product-card-footer {
-  @apply flex items-center justify-between mt-2;
+  @apply mt-auto flex items-end justify-between gap-3 pt-2;
 }
 
 .product-card-price {
-  @apply text-[#E3BE97] font-bold text-lg;
+  @apply text-base font-semibold tracking-[-0.04em] text-[#E9C886];
 }
 
 .product-card-button {
-  @apply px-3 py-1 text-sm border border-[#E3BE97] text-[#E3BE97] rounded-md transition hover:bg-[#E3BE97] hover:text-black;
+  @apply inline-flex items-center justify-center rounded-full border border-[#E9C886]/80 bg-[#E9C886]/8 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-[#E9C886] transition hover:bg-[#E9C886] hover:text-[#0D0D0D];
 }
 
 .product-card.out-of-stock {
-  @apply opacity-60 cursor-not-allowed hover:border-[#1f1f1f]!;
+  @apply opacity-60 cursor-not-allowed hover:-translate-y-0 hover:border-white/10 hover:shadow-[0_18px_60px_rgba(0,0,0,0.22)];
 }
 
 .product-card.out-of-stock .product-card-image {
@@ -57,6 +57,6 @@
 }
 
 .product-card.out-of-stock .product-card-button {
-  @apply bg-gray-700 text-gray-400 border-gray-600 pointer-events-none;
+  @apply border-gray-600 bg-gray-800 text-gray-500 pointer-events-none;
 }
 

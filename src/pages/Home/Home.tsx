@@ -1,16 +1,27 @@
 
-import { CollectionsSection } from '../Hero/components/CollectionsSection';
-import { SocialProof } from '../Hero/components/SocialProof';
-import { WhyChooseUs } from '../Hero/components/WhyChooseUs';
-import { Hero } from '../Hero/Hero';
+import { CollectionsSection } from './components/CollectionsSection';
+import { SocialProof } from './components/SocialProof';
+import { WhyChooseUs } from './components/WhyChooseUs';
+import { Hero } from './components/Hero';
+import Faqs from './components/Faqs';
 import "../../index.css"
-import ContactSection from '../Hero/components/ContactSection';
+import ContactSection from './components/ContactSection';
 
-const Divider = () => (
-  <div className="w-full flex justify-center py-16">
-    <div className="h-0.5 w-40 bg-white/10 rounded-full" />
-  </div>
-);
+type DividerProps = {
+  isVisible?: boolean;
+};
+
+const Divider = ({ isVisible = true }: DividerProps) => {
+
+  return (
+    <div className="flex w-full justify-center py-16">
+      {isVisible && (
+        <div className="h-px w-40 rounded-full bg-linear-to-r from-transparent via-[#E9C886]/25 to-transparent" />
+      )}
+    </div>
+  );
+};
+
 
 const Home = () => {
   
@@ -18,9 +29,12 @@ const Home = () => {
     <div className="w-full flex flex-col gap-15 pb-20">
       <Hero />
       <CollectionsSection />
-      <Divider />
+      <Divider isVisible={false} />
       <WhyChooseUs />
+      <Divider isVisible={false} />
       <SocialProof />
+      <Divider isVisible={false} />
+      <Faqs />
       <Divider />
       <ContactSection />
     </div>

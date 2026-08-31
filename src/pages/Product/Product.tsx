@@ -67,18 +67,17 @@ const Product = () => {
 
   return (
     <section className="w-full py-10 lg:py-20">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-2 lg:gap-12 ">
-
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(360px,0.8fr)] lg:items-start lg:gap-10">
         {/* =========================
             GALERÍA
         ========================== */}
-        <div className="space-y-4">
-          <div className="overflow-hidden h-full rounded-lg border border-[#2A2A2A] bg-[#171717] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.8)]">
+        <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+          <div className="overflow-hidden rounded-[28px] border border-white/10 bg-[#121212] shadow-[0_18px_60px_rgba(0,0,0,0.28)]">
             {activeImage ? (
               <img
                 src={activeImage}
                 alt={product.name}
-                className="aspect-4/3 w-full h-full object-cover object-bottom"
+                className="aspect-4/3 h-full w-full object-cover object-center"
               />
             ) : (
               <img
@@ -97,12 +96,11 @@ const Product = () => {
                   type="button"
                   onClick={() => setActiveImage(image)}
                   className={`
-                    size-20 shrink-0 overflow-hidden rounded-md
-                    border transition-all duration-300
+                    size-20 shrink-0 overflow-hidden rounded-xl border transition-all duration-300
                     ${
                       activeImage === image
-                        ? "border-[#E9C886] opacity-100"
-                        : "border-[#2A2A2A] opacity-50 hover:opacity-100"
+                        ? "border-[#E9C886] opacity-100 shadow-[0_0_0_1px_rgba(233,200,134,0.2)]"
+                        : "border-white/10 opacity-60 hover:opacity-100"
                     }
                   `}
                   aria-label={`Ver imagen ${index + 1} de ${product.name}`}
@@ -111,7 +109,6 @@ const Product = () => {
                     src={image}
                     alt=""
                     className="h-full w-full object-cover"
-
                   />
                 </button>
               ))}
@@ -122,10 +119,10 @@ const Product = () => {
         {/* =========================
             INFORMACIÓN
         ========================== */}
-        <div className="flex flex-col items-start justify-between rounded-lg border border-[#2A2A2A] bg-[#171717] p-6 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.8)] sm:p-8">
+        <div className="flex flex-col items-start justify-between rounded-[28px] border border-white/10 bg-[#121212]/90 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.28)] sm:p-8 lg:self-start">
           <div className="flex w-full flex-col gap-4">
             <div className="text-left">
-              <h3 className="mt-3 font-sans! text-3xl font-medium text-[#F5F5F5] lg:text-4xl">
+              <h3 className="mt-3 text-3xl font-semibold tracking-[-0.06em] text-[#F5F5F5] lg:text-4xl">
                 {product.name}
               </h3>
             </div>
@@ -143,40 +140,30 @@ const Product = () => {
                 </span>
               )}
 
-              <p className="my-4 text-2xl font-medium text-[#E9C886]">
+              <p className="my-4 text-2xl font-semibold tracking-[-0.04em] text-[#E9C886]">
                 {product.price.toFixed(2)} €
               </p>
             </div>
 
-            <div className="h-px w-full bg-[#2A2A2A]" />
+            <div className="h-px w-full bg-white/10" />
 
             <p className="text-left text-sm leading-7 text-[#A8A8A8]">
               {product.description}
             </p>
-            <div className="h-px w-full bg-[#2A2A2A] mb-4" />
+            <div className="mb-4 h-px w-full bg-white/10" />
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="flex w-full flex-col gap-2">
             <button
               type="button"
               disabled
-              className="
-                w-full
-                cursor-not-allowed
-                rounded-lg
-                border border-[#E9C886]/20
-                bg-[#E9C886]/40
-                px-8
-                py-3
-                text-black/50
-              "
+              className="w-full cursor-not-allowed rounded-full border border-[#E9C886]/25 bg-[#E9C886]/15 px-8 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#E9C886]/70"
             >
               Compra online próximamente
             </button>
 
-            <p className="mt-3 text-center text-xs text-neutral-600">
+            <p className="mt-3 text-center text-xs uppercase tracking-[0.12em] text-neutral-500">
               Actualmente ofrecemos información sobre nuestros productos.
-              La compra online estará disponible próximamente.
             </p>
           </div>
         </div>

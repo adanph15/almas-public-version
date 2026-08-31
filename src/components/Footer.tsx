@@ -44,7 +44,6 @@ const navigationLinks: FooterLink[] = [
 const helpLinks: FooterLink[] = [
   {
     label: "Preguntas frecuentes",
-    disabled: true,
     href: "#faq",
   },
   {

@@ -17,11 +17,22 @@ export const CollectionsSection = () => {
   if (error || !categories) return null;
 
   return (
-    <section className="w-full">
+    <section className="relative w-full border-b border-[#2A2A2A]  bg-[#171411] px-6 py-18 lg:px-8 lg:py-26 -mt-15">
       <div className="mx-auto max-w-7xl px-6">
-        <h2 className="mb-12 text-left text-2xl font-medium text-[#EDEDED] lg:text-4xl">
-          Colecciones pensadas para el detalle
-        </h2>
+        <div className="mb-10 text-center flex flex-col gap-4 items-center justify-center lg:mb-14">
+          <span className="inline-flex rounded-full border border-[#E9C886]/35 bg-[#E9C886]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E9C886]">
+            Detalle
+          </span>
+
+          <h2 className="mt-5 text-3xl font-semibold tracking-[-0.04em] text-[#F5F5F5] sm:text-4xl lg:text-5xl">
+            Colecciones pensadas para <span className="text-[#E9C886]"> el detalle</span>
+          </h2>
+
+          <p className="mx-auto mt-4 text-base leading-7 text-[#AFAFAF] sm:text-lg">
+            Razones para elegir Almas Steps y confiar en una solución pensada para proyectos exigentes.
+          </p>
+        </div>
+
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((category, index) => (
             <CategoryCard

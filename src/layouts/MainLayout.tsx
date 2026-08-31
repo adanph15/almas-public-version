@@ -5,13 +5,8 @@ import { useLayoutEffect } from "react";
 import type { CSSProperties } from "react";
 
 const layoutBackgroundStyle = {
-  "--gap": "5em",
-  "--line": "1px",
-  "--color": "rgba(233, 200, 134, 0.1)",
   backgroundColor: "#0D0D0D",
-  backgroundImage:
-    "linear-gradient(-90deg, transparent calc(var(--gap) - var(--line)), var(--color) calc(var(--gap) - var(--line) + 1px), var(--color) var(--gap)), linear-gradient(0deg, transparent calc(var(--gap) - var(--line)), var(--color) calc(var(--gap) - var(--line) + 1px), var(--color) var(--gap))",
-  backgroundSize: "var(--gap) var(--gap)",
+  backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E")`,
 } as CSSProperties;
 
 export const PageLoader = () => (
@@ -40,7 +35,7 @@ const MainLayout = () => {
   return (
     <>
       {navigation.state === "loading" && <PageLoader />}
-      <div className="min-h-screen w-full overflow-x-hidden text-stone-100" style={layoutBackgroundStyle}>
+      <div className="relative min-h-screen w-full overflow-visible text-stone-100" style={layoutBackgroundStyle}>
         <Header />
         <main className="page-enter">
           <Outlet />

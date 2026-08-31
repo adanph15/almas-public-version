@@ -1,6 +1,12 @@
 import { useInView } from "@/hooks/useInView";
 
-const features = [
+type Benefit  = {
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+};
+
+const benefits: Benefit[] = [
   {
     title: "Calidad certificada",
     description:
@@ -49,45 +55,50 @@ export const WhyChooseUs = () => {
   return (
     <section className="w-full">
       <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-2xl text-left font-sans! lg:text-4xl font-medium text-[#CFCFCF] mb-4">
-          La diferencia está en el detalle
-        </h2>
-        <p className="mt-3 text-xl font-sans! text-[#9A9A9A] text-left max-w-2xl">
-          Razones para elegir Almas Steps
-        </p>
+        <div className="mb-10 text-center flex flex-col gap-4 items-center justify-center lg:mb-14">
+          <span className="inline-flex rounded-full border border-[#E9C886]/35 bg-[#E9C886]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E9C886]">
+            Diferencia
+          </span>
+
+          <h2 className="mt-5 text-3xl font-semibold tracking-[-0.04em] text-[#F5F5F5] sm:text-4xl lg:text-5xl">
+            La diferencia está <span className="text-[#E9C886]">en el detalle</span>
+          </h2>
+
+          <p className="mx-auto mt-4 text-base leading-7 text-[#AFAFAF] sm:text-lg">
+            Razones para elegir Almas Steps y confiar en una solución pensada para proyectos exigentes.
+          </p>
+        </div>
 
         <div className="w-full flex flex-col md:flex-row gap-10 lg:gap-10 items-center mt-10 lg:h-126">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:h-126">
-            {features.map((item, index) => (
+            {benefits.map((item) => (
               <div
                 ref={ref}
                 key={item.title}
                 className={`
-                  bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl p-6 
+
+                  bg-[#111111] border border-[#2A2A2A] rounded-3xl p-6 
                   flex flex-col items-center text-center gap-4
                   shadow-[0_10px_15px_-3px_rgba(0,0,0,0.6),0_4px_6px_-4px_rgba(255,255,255,0.05)]
-
-                  transition-all duration-1500 ease-out
+                  transition-all duration-300 hover:-translate-y-1 hover:border-[#E9C886]/40 hover:shadow-[0_25px_50px_rgba(0,0,0,0.32)]
 
                   ${isVisible 
-                    ? "opacity-100 translate-y-0" 
-                    : "opacity-0 translate-y-10"
+                    // ? "opacity-100 translate-y-0" 
+                    // : "opacity-0 translate-y-8"
                   }
                 `}
-                style={{
-                  transitionDelay: `${index * 100}ms`,
-                }}
               >
-                {/* Estrellas */}
-                <div className=" rounded-lg border border-[#2A2A2A] text-xl p-2 lg:p-3 lg:text-2xl bg-[#E9C886]">
-                  {item.icon}
+                <div className="mb-5 flex p-2 lg:p-3 items-center justify-center rounded-2xl border border-[#E9C886]/25 bg-[#E9C886]/10 text-[#E9C886]">
+                  <span className="flex items-center justify-center [&_svg]:h-9 [&_svg]:w-9 [&_svg]:fill-[#E9C886]">
+                    {item.icon}
+                  </span>
                 </div>
 
-                <p className="lg:text-lg text-base font-sans! text-[#CFCFCF] mb-2">
+                <p className="lg:text-lg text-base font-semibold text-[#F5F5F5] mb-2">
                   {item.title}
                 </p>
 
-                <p className="lg:text-base text-sm font-sans! text-[#9A9A9A]">
+                <p className="lg:text-base text-sm text-[#AFAFAF]">
                   {item.description}
                 </p>
               </div>
@@ -101,16 +112,16 @@ export const WhyChooseUs = () => {
             className={`
                   border-2 border-[#2A2A2A] rounded-xl
                   shadow-[0_10px_15px_-3px_rgba(0,0,0,0.6),0_4px_6px_-4px_rgba(255,255,255,0.05)]
-                  transition-all duration-1500 ease-out
+                  transition-all duration-300
                   lg:h-126 
                   ${isVisible 
-                    ? "opacity-100 translate-y-0" 
-                    : "opacity-0 translate-y-10"
+                    // ? "opacity-100 translate-y-0" 
+                    // : "opacity-0 translate-y-10"
                   }
                 `}
-                style={{
-                  transitionDelay: `${5 * 100}ms`,
-                }}
+                // style={{
+                //   transitionDelay: `${5 * 100}ms`,
+                // }}
           >
             <source src="/videoplayback.mp4" type="video/mp4" />
           </video>
@@ -119,3 +130,4 @@ export const WhyChooseUs = () => {
     </section>
   );
 };
+
