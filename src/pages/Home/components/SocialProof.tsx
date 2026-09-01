@@ -47,7 +47,7 @@ export const SocialProof = () => {
           ].map((item) => (
             <div
               key={item.label}
-              className="flex items-center justify-between gap-4 rounded-[20px] border border-[#2A2A2A] bg-[#111111] px-5 py-4 transition-colors duration-300 hover:border-[#E9C886]/25"
+              className="flex items-center justify-between gap-4 rounded-[20px] border border-[#2A2A2A] bg-[#111111] px-5 py-4 transition-colors duration-200 hover:border-[#E9C886]/25"
             >
               <div>
                 <p className="text-3xl font-semibold tracking-[-0.08em] text-[#F5F5F5] sm:text-4xl">
@@ -70,7 +70,7 @@ export const SocialProof = () => {
           {testimonials.map((item) => (
             <article
               key={item.name}
-              className="group rounded-3xl border border-[#2A2A2A] bg-[#111111] p-6 shadow-[0_10px_15px_-3px_rgba(0,0,0,0.6),0_4px_6px_-4px_rgba(255,255,255,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#E9C886]/40 hover:shadow-[0_25px_50px_rgba(0,0,0,0.32)]"
+              className="group rounded-3xl border border-[#2A2A2A] bg-[#111111] p-6 shadow-[0_10px_15px_-3px_rgba(0,0,0,0.6),0_4px_6px_-4px_rgba(255,255,255,0.05)] transition-all duration-200 hover:-translate-y-1 hover:border-[#E9C886]/40 hover:shadow-[0_25px_50px_rgba(0,0,0,0.32)]"
             >
               <div className="mb-5 flex w-full justify-center gap-1 text-lg text-[#E9C886]">
                 {"★★★★★"}

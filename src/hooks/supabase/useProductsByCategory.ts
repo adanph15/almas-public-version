@@ -1,45 +1,30 @@
-import { useEffect, useState } from "react";
+import useSWR from "swr";
 import { supabase } from "../../utils/supabase";
-import type { Product } from "@/types/Product";
+import type { ProductWeb } from "@/facturascripts/types";
 
+const fetcher = async (key: string) => {
+  const categoryId = parseInt(key.split(":")[1]);
+  if (isNaN(categoryId)) throw new Error("Invalid categoryId");
+
+  const { data, error } = await supabase
+    .from("Product")
+    .select("*")
+    .eq("categoryId", categoryId);
+
+  if (error) throw error;
+  return data ?? [];
+};
 
 export function useProductsByCategory(categoryId: number | null) {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
-
-  useEffect(() => {
-    if (!categoryId) {
-      setProducts([]);
-      setLoading(false);
-      return;
-    }
-
-    async function fetchProducts() {
-      setLoading(true);
-      setError(null);
-
-      const { data, error } = await supabase
-        .from("Product")
-        .select("*")
-        .eq("categoryId", categoryId);
-
-      if (error) {
-        setError(error);
-        setProducts([]);
-      } else {
-        setProducts(data ?? []);
-      }
-
-      setLoading(false);
-    }
-
-    fetchProducts();
-  }, [categoryId]);
+  const { data: products = [], error, isLoading } = useSWR(
+    categoryId ? `productsByCategory:${categoryId}` : null,
+    fetcher,
+    { revalidateOnFocus: false, dedupingInterval: 60000 }
+  );
 
   return {
-    products,
-    loading,
-    error,
+    products: products as ProductWeb[],
+    loading: isLoading,
+    error: error as Error | null,
   };
 }

@@ -23,10 +23,9 @@ export const Hero = () => {
     setMounted(true);
   }, []);
 
-  const y = useParallax(0.15);
-  const ship = useCountUp(24, 1500, 0, mounted);
-  const ship2 = useCountUp(48, 1500, 0, mounted);
-  const projects = useCountUp(50, 1500, 0, mounted);
+  const ship = useCountUp(24, 1000, 0, mounted);
+  const ship2 = useCountUp(48, 1000, 0, mounted);
+  const projects = useCountUp(50, 1000, 0, mounted);
 
   return (
     <section
@@ -56,7 +55,7 @@ export const Hero = () => {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-6 sm:gap-10">
-          <div className="min-w-[160px] rounded-[22px] border border-white/10 bg-black/20 px-5 py-4 backdrop-blur-sm transition-all duration-300 hover:border-[#E9C886]/35">
+          <div className="min-w-[160px] rounded-[22px] border border-white/10 bg-black/20 px-5 py-4 backdrop-blur-sm transition-all duration-200 hover:border-[#E9C886]/35">
             <p className="text-2xl font-semibold tracking-[-0.06em] text-[#F5F5F5] sm:text-3xl">
               +{Math.floor(projects)}
             </p>
@@ -65,7 +64,7 @@ export const Hero = () => {
             </p>
           </div>
 
-          <div className="min-w-[160px] rounded-[22px] border border-white/10 bg-black/20 px-5 py-4 backdrop-blur-sm transition-all duration-300 hover:border-[#E9C886]/35">
+          <div className="min-w-[160px] rounded-[22px] border border-white/10 bg-black/20 px-5 py-4 backdrop-blur-sm transition-all duration-200 hover:border-[#E9C886]/35">
             <p className="text-2xl font-semibold tracking-[-0.06em] text-[#F5F5F5] sm:text-3xl">
               EU
             </p>
@@ -74,7 +73,7 @@ export const Hero = () => {
             </p>
           </div>
 
-          <div className="min-w-[160px] rounded-[22px] border border-white/10 bg-black/20 px-5 py-4 backdrop-blur-sm transition-all duration-300 hover:border-[#E9C886]/35">
+          <div className="min-w-[160px] rounded-[22px] border border-white/10 bg-black/20 px-5 py-4 backdrop-blur-sm transition-all duration-200 hover:border-[#E9C886]/35">
             <p className="text-2xl font-semibold tracking-[-0.06em] text-[#F5F5F5] sm:text-3xl">
               {Math.floor(ship)}/{Math.floor(ship2)}
             </p>

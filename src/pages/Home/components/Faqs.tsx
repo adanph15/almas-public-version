@@ -72,7 +72,7 @@ const Faqs = () => {
               return (
                 <div
                   key={faq.question}
-                  className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
+                  className={`overflow-hidden rounded-2xl border transition-all duration-200 ${
                     isOpen
                       ? 'border-[#E9C886]/40 bg-[#171717] shadow-[0_18px_40px_rgba(0,0,0,0.18)]'
                       : 'border-[#2A2A2A] bg-[#121212] hover:border-[#E9C886]/30 hover:bg-[#151515]'
@@ -89,13 +89,13 @@ const Faqs = () => {
                     </span>
 
                     <span
-                      className={`flex size-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                      className={`flex size-9 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
                         isOpen
                           ? 'border-[#E9C886]/40 bg-[#E9C886]/10 text-[#E9C886]'
                           : 'border-[#2A2A2A] bg-[#191919] text-[#E9C886]'
                       }`}
                     >
-                      <ChevronDownIcon className={`size-5 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+                      <ChevronDownIcon className={`size-5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
                     </span>
                   </button>
 

@@ -4,7 +4,6 @@ import ErrorPage from "../ErrorPage/ErrorPage";
 import { useProduct } from "@/hooks/supabase/useProduct";
 import ProductCard from "../Category/components/ProductList/ProductCard/ProductCard";
 import { useRelatedProducts } from "@/hooks/supabase/useRelatedProducts";
-import { useImagesLoaded } from "@/hooks/useImagesLoaded";
 import { PageLoader } from "@/layouts/MainLayout";
 
 const Product = () => {
@@ -15,21 +14,9 @@ const Product = () => {
   const {
     products: related,
     loading: relatedLoading,
-  } = useRelatedProducts(product?.categoryId, slug);
+  } = useRelatedProducts(product?.category_id, slug);
 
   const gallery: string[] = product?.images ?? [];
-
-  const imageSources = [
-    ...gallery,
-    ...related
-      .slice(0, 4)
-      .flatMap((item) => item.images?.[0] ?? []),
-  ];
-
-  const imagesLoaded = useImagesLoaded(
-    imageSources,
-    !loading && !relatedLoading && !!product,
-  );
 
   const [activeImage, setActiveImage] = useState<string>("");
 
@@ -45,7 +32,7 @@ const Product = () => {
     return <ErrorPage />;
   }
 
-  if (loading || relatedLoading || !imagesLoaded) {
+  if (loading || relatedLoading) {
     return <PageLoader />;
   }
 
@@ -76,13 +63,13 @@ const Product = () => {
             {activeImage ? (
               <img
                 src={activeImage}
-                alt={product.name}
+                alt={product.name || "Product image"}
                 className="aspect-4/3 h-full w-full object-cover object-center"
               />
             ) : (
               <img
                 src="/2.jpg"
-                alt={product.name}
+                alt={product.name || "Product image"}
                 className="aspect-4/3 w-full object-cover"
               />
             )}

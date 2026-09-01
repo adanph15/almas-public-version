@@ -1,17 +1,17 @@
-import type { Product } from "@/types/Product";
 import "./ProductList.css";
 import ProductCard from "./ProductCard/ProductCard";
+import type { ProductWeb } from "@/facturascripts/types";
 
 type ProductListProps = {
-  products: Product[];
+  products: ProductWeb[];
 }
 
 const ProductList = ({ products }: ProductListProps) => {
   return (
     <section className="product-list ">
       <div className="product-list-container">
-        {products.map((product, index) => (
-          <ProductCard key={index} product={product} />
+        {products.map((product) => (
+          <ProductCard key={product.id} product={product} />
         ))}
       </div>
     </section>

@@ -1,9 +1,8 @@
 import ErrorPage from "../ErrorPage/ErrorPage";
 import { useParams } from "react-router-dom";
 import ProductList from "./components/ProductList/ProductList";
-import { useCategoryWithProducts } from "@/hooks/supabase/useCategoryWithProducts";
-import { useImagesLoaded } from "@/hooks/useImagesLoaded";
 import { PageLoader } from "@/layouts/MainLayout";
+import { useCategoryWithProducts } from "@/hooks/useTiendaWeb";
 
 export const CategoryPage = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -13,13 +12,8 @@ export const CategoryPage = () => {
   }
 
   const { category, loading, error } = useCategoryWithProducts(slug);
-  const imageSources = category
-    ? [category.image, ...category.products.map((product) => product.image ?? "/2.jpg"),]
-    : [];
-    
-  const imagesLoaded = useImagesLoaded(imageSources, !loading && !!category);
 
-  if (loading || !imagesLoaded) return <PageLoader />;
+  if (loading) return <PageLoader />;
 
   if (error) return <ErrorPage />
 

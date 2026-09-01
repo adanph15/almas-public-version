@@ -1,44 +1,35 @@
-import { useEffect, useState } from "react";
+import useSWR from "swr";
 import { supabase } from "../../utils/supabase";
-import type { Product } from "@/types/Product";
+import type { ProductWeb } from "@/facturascripts/types";
+
+const fetcher = async (key: string) => {
+  // Format: "featuredProducts:excludeSlug" where excludeSlug is optional
+  const excludeSlug = key.split(":")[1] || undefined;
+  let query = supabase
+    .from("Product")
+    .select("*")
+    .eq("featured", true);
+
+  if (excludeSlug) {
+    query = query.neq("slug", excludeSlug);
+  }
+
+  const { data, error } = await query;
+  if (error) throw error;
+  return data ?? [];
+};
 
 export function useFeaturedProducts(excludeSlug?: string) {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
-
-  useEffect(() => {
-    async function fetchProducts() {
-      setLoading(true);
-      setError(null);
-
-      let query = supabase
-        .from("Product")
-        .select("*")
-        .eq("featured", true);
-
-      if (excludeSlug) {
-        query = query.neq("slug", excludeSlug);
-      }
-
-      const { data, error } = await query;
-
-      if (error) {
-        setError(error);
-        setProducts([]);
-      } else {
-        setProducts(data ?? []);
-      }
-
-      setLoading(false);
-    }
-
-    fetchProducts();
-  }, [excludeSlug]);
+  const keyString = `featuredProducts:${excludeSlug || ""}`;
+  const { data: products = [], error, isLoading } = useSWR(
+    keyString,
+    fetcher,
+    { revalidateOnFocus: false }
+  );
 
   return {
-    products,
-    loading,
-    error,
+    products: products as ProductWeb[],
+    loading: isLoading,
+    error: error as Error | null,
   };
 }
