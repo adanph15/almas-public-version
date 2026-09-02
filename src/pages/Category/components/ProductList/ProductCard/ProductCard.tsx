@@ -1,18 +1,22 @@
 import { Link } from "react-router-dom";
 import { memo } from "react";
 import clsx from "clsx";
-import type { ProductWeb } from "@/facturascripts/types";
+import type { ProductWeb, Tag } from "@/facturascripts/types";
 
 type ProductCardProps = {
   product: ProductWeb;
+  tags?: Tag[];
 };
 
-const ProductCard = memo(({ product }: ProductCardProps) => {
+const ProductCard = memo(({ product, tags = [] }: ProductCardProps) => {
   return (
     <article
       className={clsx(
-        "group relative overflow-hidden rounded-[28px] border border-white/10 bg-[#121212]/90 shadow-[0_18px_60px_rgba(0,0,0,0.22)] backdrop-blur-sm transition-all duration-200 ease-in-out hover:-translate-y-1 hover:border-[#E9C886]/40 hover:shadow-[0_28px_80px_rgba(0,0,0,0.35)]",
-        !product.stock && "opacity-60 cursor-not-allowed hover:translate-y-0 hover:border-white/10 hover:shadow-[0_18px_60px_rgba(0,0,0,0.22)]"
+        "group relative isolate overflow-hidden rounded-[28px] border border-white/10 bg-[#121212]/90",
+        "shadow-[0_18px_60px_rgba(0,0,0,0.22)]",
+        !product.stock
+                  ? "opacity-60"
+                  : "transition-[transform,border-color] duration-200 ease-in-out hover:border-[#E9C886]/40"  
       )}
     >
       <Link
@@ -27,20 +31,27 @@ const ProductCard = memo(({ product }: ProductCardProps) => {
             loading="lazy"
             decoding="async"
             className={clsx(
-              "h-full w-full bg-[#161616] object-cover object-center transition-transform duration-200 group-hover:scale-105",
-              !product.stock && "grayscale"
+              "h-full w-full bg-[#161616] object-cover object-center",
+              !product.stock ? "grayscale" : "group-hover:scale-105 transition-transform duration-200 ease-in-out"
             )}
             onError={(event) => {
               event.currentTarget.src = "/9.jpg";
             }}
           />
 
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.04)_0%,rgba(0,0,0,0.42)_100%)] transition group-hover:bg-[linear-gradient(180deg,rgba(0,0,0,0.08)_0%,rgba(0,0,0,0.38)_100%)]" />
+          {/* Degradado fijo, sin transicion: cambiarlo en cada hover tambien repinta */}
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.04)_0%,rgba(0,0,0,0.42)_100%)]" />
+
+          {tags.length > 0 && (
+            <span className="absolute left-3 top-3 rounded-full border border-white/10 bg-[#E9C886]/90 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-black shadow-lg">
+              {tags[0].name}
+            </span>
+          )}
 
           {!product.stock && (
-            <div className="absolute right-3 top-3 rounded-full border border-white/10 bg-[#0D0D0D]/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#F3F3F3] shadow-lg backdrop-blur-sm">
+            <span className="absolute right-3 top-3 rounded-full border border-white/10 bg-[#0D0D0D]/90 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#F3F3F3] shadow-lg">
               No disponible
-            </div>
+            </span>
           )}
         </div>
 
@@ -60,7 +71,7 @@ const ProductCard = memo(({ product }: ProductCardProps) => {
 
             <span
               className={clsx(
-                "inline-flex items-center justify-center rounded-full border px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] transition",
+                "inline-flex items-center justify-center rounded-full border px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] transition-colors duration-200",
                 !product.stock
                   ? "border-gray-600 bg-gray-800 text-gray-500 pointer-events-none"
                   : "border-[#E9C886]/80 bg-[#E9C886]/8 text-[#E9C886] hover:bg-[#E9C886] hover:text-[#0D0D0D] hover:font-bold"
@@ -74,7 +85,5 @@ const ProductCard = memo(({ product }: ProductCardProps) => {
     </article>
   );
 });
-
-ProductCard.displayName = "ProductCard";
 
 export default ProductCard;

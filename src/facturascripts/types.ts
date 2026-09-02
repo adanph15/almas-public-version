@@ -33,3 +33,22 @@ export interface ProductWeb {
 export interface CategoryWithProducts extends CategoryWeb {
   products: ProductWeb[];
 }
+
+export interface Tag {
+  id: number;
+  name: string | null;
+  slug: string | null;
+}
+
+export interface ProductFeature {
+  id: number;
+  name: string | null;
+  value: string | null;
+  unit: string | null;
+  position: number;
+}
+
+export interface ProductWithDetails extends ProductWeb {
+  tags: Tag[];
+  features: ProductFeature[];
+}

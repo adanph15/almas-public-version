@@ -1,5 +1,5 @@
-import { getCategories, getCategoryWithProducts, getFeaturedProducts, getProductsByCategory } from "@/facturascripts/api";
-import type { CategoryWeb, CategoryWithProducts, ProductWeb } from "@/facturascripts/types";
+import { getCategories, getCategoryWithProducts, getFeaturedProducts, getFeaturesForProduct, getProductBySlug, getProductsByCategory, getTagsByProductMap, getTagsForProduct } from "@/facturascripts/api";
+import type { CategoryWeb, CategoryWithProducts, ProductFeature, ProductWeb, ProductWithDetails, Tag } from "@/facturascripts/types";
 import useSWR from "swr";
 
 
@@ -85,6 +85,68 @@ export function useRelatedProducts(categoryId?: ProductWeb["category_id"], exclu
 
   return {
     products,
+    loading,
+    error,
+  };
+}
+
+export function useProductTags(productId?: number) {
+  const keyString = productId ? `productTags:${productId}` : null;
+
+  const { data, error } = useSWR<Tag[]>(keyString, () =>
+    getTagsForProduct(productId as number)
+  );
+  const loading = !!keyString && !data && !error;
+
+  return {
+    tags: data ?? [],
+    loading,
+    error,
+  };
+}
+
+export function useTagsByProduct() {
+  const { data, error } = useSWR<Map<number, Tag[]>>(
+    "tagsByProduct",
+    getTagsByProductMap
+  );
+  const loading = !data && !error;
+
+  return {
+    tagsByProduct: data ?? new Map<number, Tag[]>(),
+    loading,
+    error,
+  };
+}
+
+/** Ficha técnica (características) de un producto. */
+export function useProductFeatures(productId?: number) {
+  const keyString = productId ? `productFeatures:${productId}` : null;
+
+  const { data, error } = useSWR<ProductFeature[]>(keyString, () =>
+    getFeaturesForProduct(productId as number)
+  );
+  const loading = !!keyString && !data && !error;
+
+  return {
+    features: data ?? [],
+    loading,
+    error,
+  };
+}
+
+export function useProduct(slug: string) {
+  const keyString = slug ? `product:${slug}` : null;
+ 
+  const { data, error } = useSWR<ProductWithDetails | null>(keyString, () =>
+    getProductBySlug(slug)
+  );
+  const loading = !!keyString && !data && !error;
+ 
+  return {
+    product: data ?? null,
+    tags: data?.tags ?? [],
+    features: data?.features ?? [],
     loading,
     error,
   };

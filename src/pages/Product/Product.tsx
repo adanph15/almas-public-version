@@ -1,10 +1,10 @@
 import { Link, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import ErrorPage from "../ErrorPage/ErrorPage";
-import { useProduct } from "@/hooks/supabase/useProduct";
 import ProductCard from "../Category/components/ProductList/ProductCard/ProductCard";
 import { useRelatedProducts } from "@/hooks/supabase/useRelatedProducts";
 import { PageLoader } from "@/layouts/MainLayout";
+import { useProduct } from "@/hooks/useTiendaWeb";
 
 const Product = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -132,6 +132,22 @@ const Product = () => {
               </p>
             </div>
 
+              {product.tags.length > 0 && (
+                <>
+                  <div className="h-px w-full bg-white/10" />
+                  <div className="flex flex-wrap gap-2">
+                    {product.tags.map((tag) => (
+                      <span
+                        key={tag.id}
+                        className="inline-flex items-center rounded-full border border-[#E9C886]/35 bg-[#E9C886]/10 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#E9C886]"
+                      >
+                        {tag.name}
+                      </span>
+                    ))}
+                  </div>
+                </>
+              )}
+
             <div className="h-px w-full bg-white/10" />
 
             <p className="text-left text-sm leading-7 text-[#A8A8A8]">
@@ -155,6 +171,53 @@ const Product = () => {
           </div>
         </div>
       </div>
+
+
+      {product.features && product.features.length > 0 && (
+        <div className="mx-auto mt-24 max-w-7xl px-6">
+          <div className="flex flex-col items-center justify-center gap-1">
+            <span className="text-sm font-medium uppercase tracking-[0.15em] text-[#E9C886]">
+              Características
+            </span>
+          </div>
+
+          <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-[#121212]/80 shadow-[0_18px_60px_rgba(0,0,0,0.18)]">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-white/10 bg-white/3">
+                  <th className="px-5 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#E9C886] sm:px-6">
+                    Característica
+                  </th>
+                  <th className="px-5 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#E9C886] sm:px-6">
+                    Valor
+                  </th>
+                  <th className="px-5 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#E9C886] sm:px-6">
+                    Unidad
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {product.features.map((feature) => (
+                      <tr
+                        key={feature.id}
+                        className="border-b border-white/10 last:border-b-0 transition-colors hover:bg-[#E9C886]/6"
+                      >
+                    <th className="px-5 py-4 text-sm font-medium text-[#F5F5F5] sm:px-6">
+                      {feature.name}
+                    </th>
+                    <td className="px-5 py-4 text-sm leading-6 text-[#A8A8A8] sm:px-6">
+                      {feature.value}
+                    </td>
+                    <td className="px-5 py-4 text-sm leading-6 text-[#A8A8A8] sm:px-6">
+                      {feature.unit ?? "-"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       {/* =========================
           PRODUCTOS RELACIONADOS
