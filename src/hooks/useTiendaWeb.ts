@@ -1,4 +1,14 @@
-import { getCategories, getCategoryWithProducts, getFeaturedProducts, getFeaturesForProduct, getProductBySlug, getProductsByCategory, getTagsByProductMap, getTagsForProduct } from "@/facturascripts/api";
+import {
+  getCategories,
+  getCategoryWithProducts,
+  getFeaturedProducts,
+  getFeaturesForProduct,
+  getImagesByProductMap,
+  getProductBySlug,
+  getProductsByCategory,
+  getTagsByProductMap,   
+  getTagsForProduct,
+} from "@/facturascripts/api";
 import type { CategoryWeb, CategoryWithProducts, ProductFeature, ProductWeb, ProductWithDetails, Tag } from "@/facturascripts/types";
 import useSWR from "swr";
 
@@ -147,6 +157,21 @@ export function useProduct(slug: string) {
     product: data ?? null,
     tags: data?.tags ?? [],
     features: data?.features ?? [],
+    images: data?.images ?? [],
+    loading,
+    error,
+  };
+}
+
+export function useImagesByProduct() {
+  const { data, error } = useSWR<Map<number, string[]>>(
+    "imagesByProduct",
+    getImagesByProductMap
+  );
+  const loading = !data && !error;
+ 
+  return {
+    imagesByProduct: data ?? new Map<number, string[]>(),
     loading,
     error,
   };

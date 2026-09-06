@@ -25,12 +25,41 @@ export const PageLoader = () => (
 );
 
 const MainLayout = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const navigation = useNavigation();
 
   useLayoutEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+
+      if (target) {
+        const topMargin = window.innerWidth < 640 ? 90 : 104;
+        const targetPosition = target.getBoundingClientRect().top + window.scrollY - topMargin;
+        const startPosition = window.scrollY;
+        const distance = targetPosition - startPosition;
+        const duration = 1200;
+        const startTime = performance.now();
+
+        const animateScroll = (currentTime: number) => {
+          const progress = Math.min((currentTime - startTime) / duration, 1);
+          const easedProgress = progress < 0.5
+            ? 2 * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+          window.scrollTo(0, startPosition + distance * easedProgress);
+
+          if (progress < 1) {
+            requestAnimationFrame(animateScroll);
+          }
+        };
+
+        requestAnimationFrame(animateScroll);
+        return;
+      }
+    }
+
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return (
     <>

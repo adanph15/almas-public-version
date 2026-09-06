@@ -33,16 +33,6 @@ const navigation = [
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const scrollToContact = () => {
-    const contactSection = document.getElementById("contacto");
-
-    if (contactSection) {
-      contactSection.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0D0D0D]/80 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.18)]">
@@ -91,13 +81,12 @@ const Header = () => {
         </div>
 
         <div className="hidden items-center gap-6 lg:flex">
-          <button
-            type="button"
-            onClick={scrollToContact}
+          <Link
+            to="/#contacto"
             className="cursor-pointer rounded-full border border-[#E9C886]/80 bg-[#E9C886]/8 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E9C886] transition-all duration-300 hover:bg-[#E9C886] hover:text-[#0D0D0D]"
           >
             Solicitar información
-          </button>
+          </Link>
         </div>
 
         <button
@@ -167,16 +156,13 @@ const Header = () => {
           </div>
 
           <div className="mt-10 border-t border-white/10 pt-6">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                scrollToContact();
-              }}
+            <Link
+              to="/#contacto"
+              onClick={() => setMobileMenuOpen(false)}
               className="block w-full rounded-full border border-[#E9C886]/80 bg-[#E9C886] px-4 py-3 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0D0D0D]"
             >
               Solicitar información
-            </button>
+            </Link>
           </div>
         </DialogPanel>
       </Dialog>

@@ -15,10 +15,6 @@ export function mapCategory(raw: any): CategoryWeb {
 }
 
 export function mapProduct(raw: any): ProductWeb {
-  const images = [raw.image1, raw.image2, raw.image3, raw.image4]
-    .map((filename: string | null) => myFilesUrl(filename))
-    .filter((url): url is string => !!url);
-
   return {
     id: raw.id,
     created_at: raw.created_at,
@@ -30,10 +26,16 @@ export function mapProduct(raw: any): ProductWeb {
     price: Number(raw.price),
     stock: Number(raw.stock),
     featured: !!raw.featured,
-    image1: raw.image1,
-    image2: raw.image2,
-    image3: raw.image3,
-    image4: raw.image4,
-    images,
+    available: !!raw.available,
+    is_new: !!raw.is_new,
+    on_sale: !!raw.on_sale,
+    compare_at_price:
+      raw.compare_at_price === null || raw.compare_at_price === undefined
+        ? null
+        : Number(raw.compare_at_price),
+    low_stock_threshold:
+      raw.low_stock_threshold === null || raw.low_stock_threshold === undefined
+        ? null
+        : Number(raw.low_stock_threshold),
   };
 }

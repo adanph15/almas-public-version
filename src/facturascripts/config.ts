@@ -7,8 +7,8 @@
 // en tu maquina; antes de publicar la tienda en internet, mete un backend
 // propio en medio que guarde el token fuera del navegador.
 
-const FS_URL = import.meta.env.VITE_FACTURASCRIPTS_URL as string | undefined;
-const FS_TOKEN = import.meta.env.VITE_FACTURASCRIPTS_TOKEN as string | undefined;
+export const FS_URL = import.meta.env.VITE_FACTURASCRIPTS_URL as string | undefined;
+export const FS_TOKEN = import.meta.env.VITE_FACTURASCRIPTS_TOKEN as string | undefined;
 
 if (!FS_URL || !FS_TOKEN) {
   console.error(

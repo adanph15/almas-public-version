@@ -8,29 +8,39 @@ type Faq = {
 
 const faqsList: Faq[] = [
   {
-    question: '¿Realizáis proyectos a medida?',
+    question: '¿Se raya con facilidad el pavimento?',
     answer:
-      'Sí. En Canarias Parquets asesoramos desde la primera visita hasta la selección final del material para garantizar una solución adaptada a cada espacio, presupuesto y estilo.',
+      'No. Nuestros pavimentos están diseñados para ofrecer una alta resistencia al desgaste gracias a su capa de uso de 0,7 mm y a una capa inferior de 0,5 mm, proporcionando una solución duradera y adecuada para el uso diario.',
   },
+
   {
-    question: '¿Disponéis de pavimentos para exteriores e interiores?',
+    question: '¿El pavimento es resistente a la orina y a los animales?',
     answer:
-      'Sí. Contamos con propuestas tanto para espacios interiores como exteriores, incluyendo soluciones resistentes, decorativas y de alto tránsito.',
+      'Sí. El pavimento ofrece una buena resistencia frente a la orina de animales. Siempre recomendamos limpiar cualquier derrame lo antes posible para evitar que los ácidos permanezcan sobre la superficie y puedan afectar al acabado con el tiempo.',
   },
+
   {
-    question: '¿Podéis ayudar con la elección del material?',
+    question: '¿Se notan las juntas del pavimento?',
     answer:
-      'Por supuesto. Te orientamos según la zona, el uso del espacio, la estética que buscas y la durabilidad que requiere cada proyecto para que la decisión sea correcta.',
+      'Prácticamente no. Trabajamos con un sistema de microbiselado muy discreto que hace que las juntas sean prácticamente imperceptibles, reduciendo tanto el impacto visual como la acumulación de suciedad.',
   },
+
   {
-    question: '¿Ofrecéis asesoramiento previo a la compra?',
+    question: '¿Los paneles son resistentes al agua?',
     answer:
-      'Sí. Antes de comprar, revisamos acabados, tonos, compatibilidad con la obra y la opción más recomendable para cada ambiente y necesidad.',
+      'Sí. Los paneles son resistentes al agua y resultan especialmente adecuados para zonas húmedas. Además, al minimizar las juntas visibles, se reduce la posibilidad de acumulación de humedad y suciedad entre ellas.',
   },
+
   {
-    question: '¿Trabajáis con reformas y nuevas construcciones?',
+    question: '¿Cómo quedan las esquinas de los paneles?',
     answer:
-      'Sí, trabajamos en reformas, proyectos nuevos y soluciones para viviendas o locales. Podemos ayudarte a elegir la mejor propuesta según la obra y las exigencias del proyecto.',
+      'Las esquinas se resuelven de forma continua y limpia, sin saltos ni perfiles visibles. El resultado es un acabado uniforme que aporta una estética más cuidada y contemporánea.',
+  },
+
+  {
+    question: '¿Es mejor elegir el rodapié blanco o del color del suelo?',
+    answer:
+      'Depende del estilo que quieras conseguir. Para una estética más clásica y coordinada, recomendamos un rodapié del mismo tono o similar al pavimento. Si buscas un resultado más moderno y elegante, el rodapié blanco es una excelente opción, especialmente en formatos más altos de 12 o 15 cm.',
   },
 ];
 
@@ -38,10 +48,9 @@ const Faqs = () => {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" className="relative w-full px-6 py-16 lg:px-8" aria-labelledby="faq-title">
-      <div className="mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-[#2A2A2A] bg-[#111111]/90 shadow-[0_30px_80px_rgba(0,0,0,0.35)] backdrop-blur-sm">
-        <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:p-10 xl:p-12">
-          <div className="flex flex-col justify-between rounded-[24px] border border-[#2A2A2A] bg-[radial-gradient(circle_at_top,_rgba(233,200,134,0.18),_transparent_50%)] p-6 sm:p-8">
+    <section id="faq" className="relative w-full flex items-center justify-center px-6 lg:px-8" aria-labelledby="faq-title">
+        <div className="flex w-full max-w-6xl flex-col items-center justify-center gap-8 p-6 sm:p-8 lg:p-10 xl:p-12">
+          <div className="w-full flex flex-col justify-between rounded-3xl border bg-[#0D0D0D] border-[#2A2A2A] bg-[radial-gradient(circle_at_top,rgba(233,200,134,0.18),transparent_50%)] p-6 sm:p-8">
             <div>
               <span className="inline-flex rounded-full border border-[#E9C886]/35 bg-[#E9C886]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E9C886]">
                 FAQ
@@ -65,7 +74,7 @@ const Faqs = () => {
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-4 w-full">
             {faqsList.map((faq, index) => {
               const isOpen = openIndex === index;
 
@@ -101,7 +110,7 @@ const Faqs = () => {
 
                   {isOpen && (
                     <div className="border-t border-[#2A2A2A] px-5 pb-5 pt-4 sm:px-6">
-                      <p className="text-sm leading-7 text-[#CFCFCF] sm:text-base">
+                      <p className="text-sm leading-7 text-[#CFCFCF] sm:text-base text-left">
                         {faq.answer}
                       </p>
                     </div>
@@ -111,7 +120,6 @@ const Faqs = () => {
             })}
           </div>
         </div>
-      </div>
     </section>
   );
 };

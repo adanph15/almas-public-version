@@ -4,9 +4,7 @@ export interface CategoryWeb {
   slug: string | null;
   name: string | null;
   description: string | null;
-  
   image: string | null;
-  
   imageFilename: string | null;
   available: boolean;
 }
@@ -22,16 +20,11 @@ export interface ProductWeb {
   price: number;
   stock: number;
   featured: boolean;
-  image1: string | null;
-  image2: string | null;
-  image3: string | null;
-  image4: string | null;
-  
-  images: string[];
-}
-
-export interface CategoryWithProducts extends CategoryWeb {
-  products: ProductWeb[];
+  available: boolean;
+  is_new: boolean;
+  on_sale: boolean;
+  compare_at_price: number | null;
+  low_stock_threshold: number | null;
 }
 
 export interface Tag {
@@ -39,7 +32,7 @@ export interface Tag {
   name: string | null;
   slug: string | null;
 }
-
+ 
 export interface ProductFeature {
   id: number;
   name: string | null;
@@ -47,8 +40,13 @@ export interface ProductFeature {
   unit: string | null;
   position: number;
 }
-
+ 
 export interface ProductWithDetails extends ProductWeb {
   tags: Tag[];
   features: ProductFeature[];
+  images: string[];
+}
+ 
+export interface CategoryWithProducts extends CategoryWeb {
+  products: ProductWeb[];
 }
