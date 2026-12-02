@@ -1,4 +1,4 @@
-import { FS_URL, fsFetch } from "./config";
+import { fsFetch, fsFileUrl } from "./config";
 import { mapCategory, mapProduct } from "./mappers";
 import type {
   CategoryWeb,
@@ -17,14 +17,14 @@ async function parseOk<T>(res: Response): Promise<T> {
 }
 
 export async function getCategories(): Promise<CategoryWeb[]> {
-  const res = await fsFetch("/categorywebes?filter[available]=1&sort[name]=ASC");
+  const res = await fsFetch("categories", "?filter[available]=1&sort[name]=ASC");
   const raw = await parseOk<any[]>(res);
   return raw.map(mapCategory);
 }
 
 export async function getProductsByCategory(categoryId: number): Promise<ProductWeb[]> {
   const res = await fsFetch(
-    `/productwebes?filter[category_id]=${categoryId}&filter[available]=1`
+    "products", `?filter[category_id]=${categoryId}&filter[available]=1`
   );
   const raw = await parseOk<any[]>(res);
   return raw.map(mapProduct);
@@ -33,7 +33,7 @@ export async function getProductsByCategory(categoryId: number): Promise<Product
 export async function getCategoryWithProducts(
   slug: string
 ): Promise<CategoryWithProducts | null> {
-  const res = await fsFetch(`/categorywebes?filter[slug]=${encodeURIComponent(slug)}&limit=1`);
+  const res = await fsFetch("categories", `?filter[slug]=${encodeURIComponent(slug)}&limit=1`);
   const raw = await parseOk<any[]>(res);
   if (raw.length === 0) return null;
 
@@ -44,15 +44,15 @@ export async function getCategoryWithProducts(
 }
 
 export async function getFeaturedProducts(): Promise<ProductWeb[]> {
-  const res = await fsFetch("/productwebes?filter[featured]=1&filter[available]=1");
+  const res = await fsFetch("products", "?filter[featured]=1&filter[available]=1");
   const raw = await parseOk<any[]>(res);
   return raw.map(mapProduct);
 }
 
 export async function getTagsForProduct(productId: number): Promise<Tag[]> {
   const [relations, allTags] = await Promise.all([
-    parseOk<any[]>(await fsFetch(`/productwebtages?filter[product_id]=${productId}`)),
-    parseOk<any[]>(await fsFetch("/tagwebes")),
+    parseOk<any[]>(await fsFetch("productTags", `?filter[product_id]=${productId}`)),
+    parseOk<any[]>(await fsFetch("tags")),
   ]);
 
   const tagIds = new Set(relations.map((r) => r.tag_id));
@@ -64,7 +64,7 @@ export async function getTagsForProduct(productId: number): Promise<Tag[]> {
 
 export async function getFeaturesForProduct(productId: number): Promise<ProductFeature[]> {
   const raw = await parseOk<any[]>(
-    await fsFetch(`/productfeatures?filter[product_id]=${productId}`)
+    await fsFetch("productFeatures", `?filter[product_id]=${productId}`)
   );
 
   return raw
@@ -86,26 +86,26 @@ export interface ProductImage {
 
 export async function getOriginalProductImages(idproducto: number): Promise<ProductImage[]> {
   const raw = await parseOk<any[]>(
-    await fsFetch(`/productoimagenes?filter[idproducto]=${idproducto}`)
+    await fsFetch("productImages", `?filter[idproducto]=${idproducto}`)
   );
 
   return raw
     .map((img) => ({
       id: img.id,
-      url: `${FS_URL}/${img["download-permanent"]}`,
+      url: fsFileUrl(img["download-permanent"]),
       position: Number(img.orden ?? 0),
     }))
     .sort((a, b) => a.position - b.position);
 }
 
 export async function getImagesByProductMap(): Promise<Map<number, string[]>> {
-  const raw = await parseOk<any[]>(await fsFetch("/productoimagenes"));
+  const raw = await parseOk<any[]>(await fsFetch("productImages"));
 
   const grouped = new Map<number, { url: string; position: number }[]>();
   for (const img of raw) {
     const list = grouped.get(img.idproducto) ?? [];
     list.push({
-      url: `${FS_URL}/${img["download-permanent"]}`,
+      url: fsFileUrl(img["download-permanent"]),
       position: Number(img.orden ?? 0),
     });
     grouped.set(img.idproducto, list);
@@ -123,7 +123,7 @@ export async function getImagesByProductMap(): Promise<Map<number, string[]>> {
 
 export async function getProductBySlug(slug: string): Promise<ProductWithDetails | null> {
   const raw = await parseOk<any[]>(
-    await fsFetch(`/productwebes?filter[slug]=${encodeURIComponent(slug)}&limit=1`)
+    await fsFetch("products", `?filter[slug]=${encodeURIComponent(slug)}&limit=1`)
   );
   if (raw.length === 0) return null;
 
@@ -145,8 +145,8 @@ export async function getProductBySlug(slug: string): Promise<ProductWithDetails
 
 export async function getTagsByProductMap(): Promise<Map<number, Tag[]>> {
   const [relations, allTags] = await Promise.all([
-    parseOk<any[]>(await fsFetch("/productwebtages")),
-    parseOk<any[]>(await fsFetch("/tagwebes")),
+    parseOk<any[]>(await fsFetch("productTags")),
+    parseOk<any[]>(await fsFetch("tags")),
   ]);
  
   const tagsById = new Map(
