@@ -2,9 +2,8 @@ import { Link, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import ErrorPage from "../ErrorPage/ErrorPage";
 import ProductCard from "../Category/components/ProductList/ProductCard/ProductCard";
-import { useRelatedProducts } from "@/hooks/supabase/useRelatedProducts";
 import { PageLoader } from "@/layouts/MainLayout";
-import { useProduct } from "@/hooks/useTiendaWeb";
+import { useProduct, useRelatedProducts } from "@/hooks/useTiendaWeb";
 
 const Product = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -67,11 +66,7 @@ const Product = () => {
                 className="aspect-4/3 h-full w-full object-cover object-center"
               />
             ) : (
-              <img
-                src="/2.jpg"
-                alt={product.name || "Product image"}
-                className="aspect-4/3 w-full object-cover"
-              />
+              <div className="aspect-4/3 w-full bg-neutral-700" aria-hidden="true" />
             )}
           </div>
 
