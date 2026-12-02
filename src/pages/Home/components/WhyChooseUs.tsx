@@ -50,7 +50,7 @@ const benefits: Benefit[] = [
 ];
 
 export const WhyChooseUs = () => {
-  const { ref, isVisible } = useInView();
+  const { ref } = useInView();
   
   return (
     <section className="w-full">
@@ -82,10 +82,6 @@ export const WhyChooseUs = () => {
                   shadow-[0_10px_15px_-3px_rgba(0,0,0,0.6),0_4px_6px_-4px_rgba(255,255,255,0.05)]
                   transition-all duration-300 hover:-translate-y-1 hover:border-[#E9C886]/40 hover:shadow-[0_25px_50px_rgba(0,0,0,0.32)]
 
-                  ${isVisible 
-                    // ? "opacity-100 translate-y-0" 
-                    // : "opacity-0 translate-y-8"
-                  }
                 `}
               >
                 <div className="mb-5 flex p-2 lg:p-3 items-center justify-center rounded-2xl border border-[#E9C886]/25 bg-[#E9C886]/10 text-[#E9C886]">
@@ -114,14 +110,7 @@ export const WhyChooseUs = () => {
                   shadow-[0_10px_15px_-3px_rgba(0,0,0,0.6),0_4px_6px_-4px_rgba(255,255,255,0.05)]
                   transition-all duration-300
                   lg:h-126 
-                  ${isVisible 
-                    // ? "opacity-100 translate-y-0" 
-                    // : "opacity-0 translate-y-10"
-                  }
                 `}
-                // style={{
-                //   transitionDelay: `${5 * 100}ms`,
-                // }}
           >
             <source src="/videoplayback.mp4" type="video/mp4" />
           </video>
@@ -130,4 +119,3 @@ export const WhyChooseUs = () => {
     </section>
   );
 };
-

@@ -11,19 +11,16 @@
     "strict": true,
     "ignoreDeprecations": "6.0",
 
-    /* Bundler mode */
     "moduleResolution": "bundler",
     "verbatimModuleSyntax": true,
     "noEmit": true,
     "jsx": "react-jsx",
 
-    /* DX improvements */
     "baseUrl": "./",
     "paths": {
       "@/*": ["src/*"]
     },
 
-    /* Linting */
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true

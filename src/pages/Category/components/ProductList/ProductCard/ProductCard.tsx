@@ -50,7 +50,6 @@ const ProductCard = memo(
           className="block"
           aria-label={`Ver ${product.name}`}
         >
-          {/* Imagen */}
           <div className="relative aspect-square w-full overflow-hidden">
             <img
               src={imageSrc}
@@ -126,7 +125,6 @@ const ProductCard = memo(
             )}
 
             <div className="mt-auto flex items-end justify-between gap-3 pt-2">
-              {/* Precio */}
               <div className="flex min-w-0 items-baseline gap-2">
                 <span className="whitespace-nowrap text-base font-semibold tracking-[-0.04em] text-[#E9C886]">
                   {product.price}€
@@ -139,7 +137,6 @@ const ProductCard = memo(
                 )}
               </div>
 
-              {/* CTA */}
               <span
                 className={clsx(
                   "inline-flex shrink-0 items-center justify-center",

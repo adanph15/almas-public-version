@@ -1,22 +1,8 @@
-// Llamamos a FacturaScripts DIRECTAMENTE desde el navegador. Esto es lo
-// mas simple para arrancar en local, pero ten en cuenta: el Token que
-// pongas aqui viaja al navegador (Vite expone cualquier variable con
-// prefijo VITE_ en el bundle publico) y da permiso de lectura Y ESCRITURA
-// sobre TODA tu instalacion de FacturaScripts, no solo sobre el catalogo.
-// Cualquiera que abra las devtools puede copiarlo. Vale para desarrollar
-// en tu maquina; antes de publicar la tienda en internet, mete un backend
-// propio en medio que guarde el token fuera del navegador.
-//
-// Toda la configuracion sale del .env (ver .env.example): la URL de tu
-// FacturaScripts, el token de la API y el nombre del recurso de la API
-// (tabla) al que apunta cada cosa. No hay valores por defecto.
-
 const env = import.meta.env;
 
 export const FS_URL = env.VITE_FACTURASCRIPTS_URL?.replace(/\/+$/, "");
 export const FS_TOKEN = env.VITE_FACTURASCRIPTS_TOKEN;
 
-/** Recurso de la API (/api/3/<tabla>) que usa cada parte de la tienda. */
 export const FS_TABLES = {
   categories: env.VITE_FS_TABLE_CATEGORIES,
   products: env.VITE_FS_TABLE_PRODUCTS,
@@ -52,7 +38,6 @@ if (missing.length > 0) {
   );
 }
 
-/** Nombre del recurso de la API configurado para `key`, o error si falta. */
 export function fsTable(key: FsTable): string {
   const table = FS_TABLES[key];
   if (!table) {
@@ -61,7 +46,6 @@ export function fsTable(key: FsTable): string {
   return table;
 }
 
-/** GET a /api/3/{tabla}{query} en tu FacturaScripts, con la cabecera Token puesta. */
 export async function fsFetch(table: FsTable, query = ""): Promise<Response> {
   if (!FS_URL || !FS_TOKEN) {
     throw new Error("Faltan VITE_FACTURASCRIPTS_URL / VITE_FACTURASCRIPTS_TOKEN en tu .env");
@@ -71,12 +55,10 @@ export async function fsFetch(table: FsTable, query = ""): Promise<Response> {
   });
 }
 
-/** URL absoluta de un fichero servido por tu FacturaScripts. */
 export function fsFileUrl(path: string): string {
   return `${FS_URL}/${path.replace(/^\/+/, "")}`;
 }
 
-/** URL publica real de un fichero subido a MyFiles (o null si no hay archivo). */
 export function myFilesUrl(filename: string | null | undefined): string | null {
   if (!filename) return null;
   return fsFileUrl(`MyFiles/Public/${encodeURIComponent(filename)}`);

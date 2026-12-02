@@ -12,8 +12,6 @@ import {
 import type { CategoryWeb, CategoryWithProducts, ProductFeature, ProductWeb, ProductWithDetails, Tag } from "@/facturascripts/types";
 import useSWR from "swr";
 
-
-/** Todas las categorias disponibles, ordenadas por nombre. */
 export function useCategories() {
   const { data, error } = useSWR<CategoryWeb[]>("categories", getCategories);
   const loading = !data && !error;
@@ -25,7 +23,6 @@ export function useCategories() {
   };
 }
 
-/** Una categoria (por slug) junto con sus productos. */
 export function useCategoryWithProducts(slug: string) {
   const keyString = slug ? `categoryWithProducts:${slug}` : null;
 
@@ -42,7 +39,6 @@ export function useCategoryWithProducts(slug: string) {
   };
 }
 
-/** Productos de una categoria concreta (por id). */
 export function useProductsByCategory(categoryId?: ProductWeb["category_id"]) {
   const keyString = categoryId ? `productsByCategory:${categoryId}` : null;
 
@@ -58,10 +54,6 @@ export function useProductsByCategory(categoryId?: ProductWeb["category_id"]) {
   };
 }
 
-/**
- * Productos destacados (featured = true), opcionalmente excluyendo uno
- * por slug (por ejemplo el producto que ya se esta viendo).
- */
 export function useFeaturedProducts(excludeSlug?: ProductWeb["slug"]) {
   const keyString = `featuredProducts:${excludeSlug || ""}`;
 
@@ -77,10 +69,6 @@ export function useFeaturedProducts(excludeSlug?: ProductWeb["slug"]) {
   };
 }
 
-/**
- * Productos relacionados: misma categoria, excluyendo el producto
- * actual (por slug). Key: "relatedProducts:categoryId:excludeSlug".
- */
 export function useRelatedProducts(categoryId?: ProductWeb["category_id"], excludeSlug?: ProductWeb["slug"]) {
   const keyString = categoryId
     ? `relatedProducts:${categoryId}:${excludeSlug || ""}`
@@ -129,7 +117,6 @@ export function useTagsByProduct() {
   };
 }
 
-/** Ficha técnica (características) de un producto. */
 export function useProductFeatures(productId?: number) {
   const keyString = productId ? `productFeatures:${productId}` : null;
 

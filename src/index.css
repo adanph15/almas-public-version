@@ -44,10 +44,6 @@
   font-style: italic;
 }
 
-/* =========================
-   BONFIRE GLISTEN
-========================= */
-
 @font-face {
   font-family: "Bonfire Glisten";
   src: url("./assets/fonts/Bonfire Glisten.ttf") format("truetype");
@@ -60,20 +56,16 @@
   --font-display: "Bonfire Glisten", serif;
 }
 
-
-
 :root {
   color-scheme: light;
   --color-base: #0D0D0D;
   --color-base-secondary: #1A1A1A;
   --color-base-card: #2A2A2A;
 
-  /* Text */
   --color-text-primary: #F5F5F5;
   --color-text-secondary: #CFCFCF;
   --color-text-tertiary: #9A9A9A;
 
-  /* Accent */
   --color-accent: #E3BE97;
   --color-accent-light: #F1D9BD;
   --color-accent-dark: #C9A47F;

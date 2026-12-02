@@ -54,9 +54,6 @@ const Product = () => {
   return (
     <section className="w-full py-10 lg:py-20">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(360px,0.8fr)] lg:items-start lg:gap-10">
-        {/* =========================
-            GALERÍA
-        ========================== */}
         <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <div className="overflow-hidden rounded-[28px] border border-white/10 bg-[#121212] shadow-[0_18px_60px_rgba(0,0,0,0.28)]">
             {activeImage ? (
@@ -98,9 +95,6 @@ const Product = () => {
           )}
         </div>
 
-        {/* =========================
-            INFORMACIÓN
-        ========================== */}
         <div className="flex flex-col items-start justify-between rounded-[28px] border border-white/10 bg-[#121212]/90 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.28)] sm:p-8 lg:self-start">
           <div className="flex w-full flex-col gap-4">
             <div className="text-left">
@@ -167,7 +161,6 @@ const Product = () => {
         </div>
       </div>
 
-
       {product.features && product.features.length > 0 && (
         <div className="mx-auto mt-24 max-w-7xl px-6">
           <div className="flex flex-col items-center justify-center gap-1">
@@ -214,9 +207,6 @@ const Product = () => {
         </div>
       )}
 
-      {/* =========================
-          PRODUCTOS RELACIONADOS
-      ========================== */}
       {!relatedLoading && related.length > 0 && (
         <div className="mx-auto mt-24 max-w-7xl px-6">
           <div className="flex flex-col items-center justify-center gap-1">

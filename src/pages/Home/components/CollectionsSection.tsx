@@ -58,7 +58,6 @@ const CategoryCard = ({
         {category.image ? (
           <img
             src={category.image}
-            // alt={category.name}
             className={`
               absolute inset-0 h-full w-full object-cover
               ${isAvailable ? "transition-transform duration-300 ease-out group-hover:scale-105" : "grayscale"}

@@ -8,13 +8,6 @@ import {
 const ContactSection = () => {
   return (
     <motion.section
-          // initial={{ opacity: 0, y: 40 }}
-          // whileInView={{ opacity: 1, y: 0 }}
-          // viewport={{ once: true, amount: 0.2 }}
-          // transition={{
-          //   duration: 0.7,
-          //   ease: "easeOut",
-          // }}
       id="contacto"
       aria-labelledby="contacto-title"
       className="relative w-full px-6 lg:px-8 flex items-center justify-center"
@@ -23,11 +16,9 @@ const ContactSection = () => {
         <div
           className="relative w-full min-w-0 overflow-hidden rounded-2xl border border-[#2A2A2A] bg-[#151515]"
         >
-          {/* Decoración */}
           <div className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-[#E9C886]/10 blur-3xl" />
 
           <div className="relative grid min-w-0 lg:grid-cols-2">
-            {/* Información */}
             <div className="min-w-0 p-8 sm:p-10 lg:p-14 flex flex-col gap-6 justify-center items-center">
               <span className="
                       text-sm
@@ -76,7 +67,6 @@ const ContactSection = () => {
               </div>
             </div>
 
-            {/* Datos de contacto */}
             <div className="min-w-0 border-t border-[#2A2A2A] text-left bg-[#111111] p-8 sm:p-10 lg:border-l lg:border-t-0 lg:p-14">
               <h3 className="text-lg font-semibold text-[#F5F5F5]">
                 Información de contacto
