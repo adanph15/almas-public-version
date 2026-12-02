@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useState } from "react";
 import { Link } from "react-router-dom";
 import clsx from "clsx";
 import type { ProductWeb, Tag } from "@/facturascripts/types";
@@ -11,7 +11,6 @@ type ProductCardProps = {
 
 const EMPTY_TAGS: Tag[] = [];
 const EMPTY_IMAGES: string[] = [];
-const FALLBACK_IMAGE = "/9.jpg";
 
 const ProductCard = memo(
   ({
@@ -31,7 +30,9 @@ const ProductCard = memo(
       product.low_stock_threshold !== null &&
       product.stock <= product.low_stock_threshold;
 
-    const imageSrc = images[0] || FALLBACK_IMAGE;
+    const imageSrc = images[0];
+    const [failedSrc, setFailedSrc] = useState<string | null>(null);
+    const showImage = !!imageSrc && imageSrc !== failedSrc;
 
     return (
       <article
@@ -51,27 +52,25 @@ const ProductCard = memo(
           aria-label={`Ver ${product.name}`}
         >
           <div className="relative aspect-square w-full overflow-hidden">
-            <img
-              src={imageSrc}
-              alt={product.name || "Imagen del producto"}
-              loading="lazy"
-              decoding="async"
-              width={500}
-              height={500}
-              className={clsx(
-                "h-full w-full object-cover object-center",
-                "bg-[#161616]",
-                "transition-transform duration-200 ease-out",
-                !hasStock ? "grayscale" : "group-hover:scale-[1.03]"
-              )}
-              onError={(event) => {
-                const img = event.currentTarget;
-
-                if (img.src.endsWith(FALLBACK_IMAGE)) return;
-
-                img.src = FALLBACK_IMAGE;
-              }}
-            />
+            {showImage ? (
+              <img
+                src={imageSrc}
+                alt={product.name || "Imagen del producto"}
+                loading="lazy"
+                decoding="async"
+                width={500}
+                height={500}
+                className={clsx(
+                  "h-full w-full object-cover object-center",
+                  "bg-[#161616]",
+                  "transition-transform duration-200 ease-out",
+                  !hasStock ? "grayscale" : "group-hover:scale-[1.03]"
+                )}
+                onError={() => setFailedSrc(imageSrc)}
+              />
+            ) : (
+              <div className="h-full w-full bg-neutral-700" aria-hidden="true" />
+            )}
 
             <div
               aria-hidden="true"
